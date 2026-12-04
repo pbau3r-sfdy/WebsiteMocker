@@ -8,12 +8,19 @@
   "prod_repo": "pbau3r-sfdy/starflight-dynamics",
   "sandbox_url": "pbau3r-sfdy.github.io/WebsiteMocker/sfdy",
   "newsletter": {
-    "service": "mailchimp",
-    "audience_id": "88bca13b57",
-    "server": "us17",
+    "service": "listmonk",
+    "endpoint": "https://newsletter.starflight-dynamics.com/subscribe",
+    "site": "sfdy",
+    "list": "SFDY - L3 - Community",
+    "doi": true,
+    "captcha": "turnstile",
     "status": "configured",
-    "tag_id": "989",
-    "tag": "SFDY - L3 - Community"
+    "note": "Own Listmonk via relay; legacy Mailchimp form stays until the Turnstile key is live (src/data/newsletter.ts)",
+    "legacy": {
+      "service": "mailchimp",
+      "audience_id": "88bca13b57",
+      "tag_id": "989"
+    }
   },
   "forms": {
     "contact": {

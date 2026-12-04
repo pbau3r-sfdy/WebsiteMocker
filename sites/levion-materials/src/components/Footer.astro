@@ -1,5 +1,5 @@
 ---
-import { SOCIALS, SITE, COMPANY, NEWSLETTER } from '../data/site';
+import { SOCIALS, SITE, COMPANY, NEWSLETTER, SIGNUP, SIGNUP_LIVE, CONSENT } from '../data/site';
 const live = !NEWSLETTER.action.startsWith('REPLACE');
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -16,6 +16,20 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
         {SOCIALS.map(sn => <a href={sn.href} target="_blank" rel="me noopener">{sn.label.toUpperCase()}</a>)}
       </nav>
     </div>
+    {SIGNUP_LIVE ? (
+    <form class="news" action={SIGNUP.endpoint} method="post" data-signup>
+      <h2>NEWSLETTER</h2>
+      <p>Subscribe to the Levion newsletter.</p>
+      <input type="hidden" name="site" value={SIGNUP.site} />
+      <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="website" aria-label="Leave this field empty" tabindex="-1" value="" autocomplete="off" /></div>
+      <label for="nl-email">Email address <span aria-hidden="true">*</span></label>
+      <input id="nl-email" type="email" name="email" required autocomplete="email" />
+      <label class="consent"><input type="checkbox" name="consent" required /><span>{CONSENT}</span></label>
+      <div class="ts" data-sitekey={SIGNUP.turnstileSiteKey} data-theme="light"></div>
+      <button type="submit">Subscribe</button>
+      <p class="fine">Double opt-in: we send you one email to confirm. See <a href={`${b}/privacy-policy`}>Privacy</a>.</p>
+    </form>
+    ) : (
     <form class="news" action={live ? NEWSLETTER.action : '#'} method="post" target={live ? '_blank' : undefined} onsubmit={live ? undefined : 'return false'}>
       <h2>NEWSLETTER</h2>
       <p>Subscribe to the Levion newsletter.</p>
@@ -26,6 +40,19 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
       <button type="submit">Subscribe</button>
       <p class="fine">Double opt-in. You can unsubscribe at any time. See <a href={`${b}/privacy-policy`}>Privacy</a>.</p>
     </form>
+    )}
+    {SIGNUP_LIVE && <Fragment set:html={`<script is:inline>
+  // Turnstile loads only when someone clicks into the form: no request to Cloudflare for a visitor who just reads the page.
+  (function () {
+    var f = document.querySelector('form[data-signup]'); if (!f) return; var done = false;
+    f.addEventListener('focusin', function () {
+      if (done) return; done = true;
+      var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
+      s.onload = function () { var d = f.querySelector('.ts'); if (window.turnstile && d) window.turnstile.render(d, { sitekey: d.dataset.sitekey, theme: d.dataset.theme }); };
+      document.head.appendChild(s);
+    });
+  })();
+</script>`} />}
   </div>
   <p class="legal wrap">© {new Date().getFullYear()} {COMPANY.name} · {SITE.division}</p>
 </footer>
@@ -46,6 +73,9 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
   .news input { display: block; width: 100%; height: 38px; border: 1px solid #000; border-radius: 0; padding: 0 10px; font: inherit; font-size: 15px; }
   .news button { display: block; margin: 14px 0 0 auto; background: var(--teal); color: #fff; border: 0; border-radius: 0; width: 118px; height: 38px; font: inherit; cursor: pointer; }
   .news button:hover { background: #000; }
+  .news .consent { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; font-size: 12px; line-height: 1.5; }
+  .news .consent input { display: inline-block; width: 16px; height: 16px; padding: 0; margin-top: 2px; flex: none; accent-color: var(--teal); }
+  .news .ts { margin-top: 12px; }
   .news .fine { margin: 12px 0 0; font-size: 12px; line-height: 1.5; letter-spacing: 0; color: var(--text-soft); }
   .news .fine a { text-decoration: underline; }
   @media (min-width: 721px) { .news { margin-left: -24px; } }   /* same left edge as the contact form column */

@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Layout title="Check your inbox" description="We have sent you an email with a confirmation button. Press it to complete your subscription. If nothing arrives within a few minutes, look in your spam folder. The link works for 7 days.">
+  <Nav active="" />
+
+  <main class="nf">
+    <h1>Check your inbox</h1>
+    <p>We have sent you an email with a confirmation button. Press it to complete your subscription. If nothing arrives within a few minutes, look in your spam folder. The link works for 7 days.</p>
+    <p><a href={`${b}/`}>Back to the home page</a></p>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .nf { max-width: 960px; margin: 0 auto; padding: 160px 24px 120px; }
+  .nf h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 300; margin: 0 0 20px; }
+  .nf p { font-size: 16px; line-height: 1.7; font-weight: 300; color: var(--text-secondary); }
+  .nf a { color: var(--accent); }
+</style>

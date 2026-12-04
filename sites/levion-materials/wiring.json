@@ -8,13 +8,19 @@
   "sandbox_url": "pbau3r-sfdy.github.io/WebsiteMocker/levion-materials",
   "last_deploy": "2026-11-27",
   "newsletter": {
-    "service": "mailchimp",
-    "audience_id": "88bca13b57",
-    "server": "us17",
-    "tag_id": "2452",
+    "service": "listmonk",
+    "endpoint": "https://newsletter.starflight-dynamics.com/subscribe",
+    "site": "levion",
+    "list": "Levion - L3 - Community",
+    "doi": true,
+    "captcha": "turnstile",
     "status": "configured",
-    "note": "Shares the Starflight Dynamics audience; website signups carry only the L3 Community tag (2452), never L1/L2",
-    "tag": "Levion - L3 - Community"
+    "note": "Own Listmonk via relay; website signups only ever join the L3 Community list; legacy Mailchimp form stays until the Turnstile key is live (src/data/site.ts)",
+    "legacy": {
+      "service": "mailchimp",
+      "audience_id": "88bca13b57",
+      "tag_id": "2452"
+    }
   },
   "socials": {
     "linkedin": "https://www.linkedin.com/company/levion-materials/",
@@ -28,7 +34,7 @@
       "note": "Shares the SFDY Web3Forms key (same mailbox); subject marks Levion messages"
     },
     "newsletter_signup": {
-      "service": "mailchimp",
+      "service": "listmonk",
       "status": "configured"
     }
   },

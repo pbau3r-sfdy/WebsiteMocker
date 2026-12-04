@@ -46,6 +46,15 @@ export const NEWSLETTER = {
 };
 export const NEWSLETTER_ACTION = NEWSLETTER.action;
 
+// New signup: our own endpoint (Listmonk behind the relay), double opt-in, Cloudflare Turnstile. Until the key is set, the Mailchimp form above stays.
+export const SIGNUP = {
+  endpoint: 'https://newsletter.starflight-dynamics.com/subscribe',
+  site: 'levion',
+  turnstileSiteKey: '0x4AAAAAAGfZ7xXwyO7OXqJj',   // public site key of the Cloudflare Turnstile widget
+};
+export const SIGNUP_LIVE = !SIGNUP.turnstileSiteKey.startsWith('REPLACE');
+export const CONSENT = 'Yes, send me Levion Materials news and announcements by email. I agree that my email address and the time of my consent are stored for this. I can unsubscribe at any time.';
+
 /** Called from the layout: a production build (base "/") must not ship placeholder integrations. */
 export function assertLaunchReady(base: string) {
   if (base !== '/' && base !== '') return;   // sandbox builds may keep the placeholders
