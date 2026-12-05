@@ -15,12 +15,7 @@
     "doi": true,
     "captcha": "turnstile",
     "status": "configured",
-    "note": "Own Listmonk via relay; website signups only ever join the L3 Community list; legacy Mailchimp form stays until the Turnstile key is live (src/data/site.ts)",
-    "legacy": {
-      "service": "mailchimp",
-      "audience_id": "88bca13b57",
-      "tag_id": "2452"
-    }
+    "note": "Own Listmonk via relay; website signups only ever join the L3 Community list (Mailchimp retired 5 Dec 2026)"
   },
   "socials": {
     "linkedin": "https://www.linkedin.com/company/levion-materials/",

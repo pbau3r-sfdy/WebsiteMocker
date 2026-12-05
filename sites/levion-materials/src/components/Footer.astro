@@ -1,6 +1,5 @@
 ---
-import { SOCIALS, SITE, COMPANY, NEWSLETTER, SIGNUP, SIGNUP_LIVE, CONSENT } from '../data/site';
-const live = !NEWSLETTER.action.startsWith('REPLACE');
+import { SOCIALS, SITE, COMPANY, SIGNUP, CONSENT } from '../data/site';
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <footer class="footer">
@@ -16,7 +15,6 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
         {SOCIALS.map(sn => <a href={sn.href} target="_blank" rel="me noopener">{sn.label.toUpperCase()}</a>)}
       </nav>
     </div>
-    {SIGNUP_LIVE ? (
     <form class="news" action={SIGNUP.endpoint} method="post" data-signup>
       <h2>NEWSLETTER</h2>
       <p>Subscribe to the Levion newsletter.</p>
@@ -29,19 +27,7 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
       <button type="submit">Subscribe</button>
       <p class="fine">Double opt-in: we send you one email to confirm. See <a href={`${b}/privacy-policy`}>Privacy</a>.</p>
     </form>
-    ) : (
-    <form class="news" action={live ? NEWSLETTER.action : '#'} method="post" target={live ? '_blank' : undefined} onsubmit={live ? undefined : 'return false'}>
-      <h2>NEWSLETTER</h2>
-      <p>Subscribe to the Levion newsletter.</p>
-      <label for="nl-email">Email address <span aria-hidden="true">*</span></label>
-      <input id="nl-email" type="email" name="EMAIL" required autocomplete="email" />
-      <input type="hidden" name="tags" value={NEWSLETTER.tagId} />
-      <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name={NEWSLETTER.honeypot} aria-label="Leave this field empty" tabindex="-1" value="" autocomplete="off" /></div>
-      <button type="submit">Subscribe</button>
-      <p class="fine">Double opt-in. You can unsubscribe at any time. See <a href={`${b}/privacy-policy`}>Privacy</a>.</p>
-    </form>
-    )}
-    {SIGNUP_LIVE && <Fragment set:html={`<script is:inline>
+    <Fragment set:html={`<script is:inline>
   // Turnstile loads only when someone clicks into the form: no request to Cloudflare for a visitor who just reads the page.
   (function () {
     var f = document.querySelector('form[data-signup]'); if (!f) return; var done = false;
@@ -52,7 +38,7 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
       document.head.appendChild(s);
     });
   })();
-</script>`} />}
+</script>`} />
   </div>
   <p class="legal wrap">© {new Date().getFullYear()} {COMPANY.name} · {SITE.division}</p>
 </footer>

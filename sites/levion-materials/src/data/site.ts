@@ -36,23 +36,12 @@ export const SOCIALS: { label: string; href: string }[] = [
 // swapped back here if Levion ever needs its own routing or quota.
 export const WEB3FORMS_KEY = '5e41296e-dbbc-4bd0-8540-494bf9dd9898';
 
-// Newsletter signup: a Mailchimp hosted-form POST, the same mechanism as starflight-dynamics.com. Levion shares the
-// Starflight Dynamics Mailchimp audience (same controller); Levion subscribers are marked with tag 2452 so they can be
-// targeted separately. Values come from the embedded form "Levion Materials website" (Mailchimp: Forms → Embed).
-export const NEWSLETTER = {
-  action: 'https://starflight-dynamics.us17.list-manage.com/subscribe/post?u=fdebab77920a5ad885afd229c&id=88bca13b57&f_id=002cc2e1f0',
-  tagId: '2452',
-  honeypot: 'b_fdebab77920a5ad885afd229c_88bca13b57',   // bot trap: must stay empty and hidden
-};
-export const NEWSLETTER_ACTION = NEWSLETTER.action;
-
-// New signup: our own endpoint (Listmonk behind the relay), double opt-in, Cloudflare Turnstile. Until the key is set, the Mailchimp form above stays.
+// Newsletter signup: our own endpoint (Listmonk behind the relay), double opt-in, Cloudflare Turnstile. Website signups only join the L3 Community list.
 export const SIGNUP = {
   endpoint: 'https://newsletter.starflight-dynamics.com/subscribe',
   site: 'levion',
   turnstileSiteKey: '0x4AAAAAAGfZ7xXwyO7OXqJj',   // public site key of the Cloudflare Turnstile widget
 };
-export const SIGNUP_LIVE = !SIGNUP.turnstileSiteKey.startsWith('REPLACE');
 export const CONSENT = 'Yes, send me Levion Materials news and announcements by email. I agree that my email address and the time of my consent are stored for this. I can unsubscribe at any time.';
 
 /** Called from the layout: a production build (base "/") must not ship placeholder integrations. */
@@ -60,7 +49,7 @@ export function assertLaunchReady(base: string) {
   if (base !== '/' && base !== '') return;   // sandbox builds may keep the placeholders
   const open = [
     WEB3FORMS_KEY.startsWith('REPLACE') && 'WEB3FORMS_KEY (contact form)',
-    NEWSLETTER.action.startsWith('REPLACE') && 'NEWSLETTER.action (footer newsletter)',
+    SIGNUP.turnstileSiteKey.startsWith('REPLACE') && 'SIGNUP.turnstileSiteKey (footer newsletter)',
   ].filter(Boolean);
   if (open.length) throw new Error(`[levion-materials] Not launch-ready, set in src/data/site.ts: ${open.join(', ')}`);
 }

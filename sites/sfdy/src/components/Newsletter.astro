@@ -1,11 +1,7 @@
 ---
-/** Mailchimp signup card (dark, green top rule). */
-import { SIGNUP, SIGNUP_LIVE, CONSENT } from '../data/newsletter';
+/** Newsletter signup card (dark, green top rule): our own Listmonk, double opt-in, Cloudflare Turnstile. */
+import { SIGNUP, CONSENT } from '../data/newsletter';
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
-const action = 'https://starflight-dynamics.us17.list-manage.com/subscribe/post?u=fdebab77920a5ad885afd229c&id=88bca13b57&f_id=0027c2e1f0';
-// Website signups land in the public tier only: tag "SFDY - L3 - Community" (never L1 shareholders or L2 investors).
-const tagId = '989';
-const honeypot = 'b_fdebab77920a5ad885afd229c_88bca13b57'; // bot trap: must stay empty and hidden
 ---
 
 <section class="band">
@@ -15,7 +11,6 @@ const honeypot = 'b_fdebab77920a5ad885afd229c_88bca13b57'; // bot trap: must sta
       <h2>Stay in the loop</h2>
       <p>Programme milestones, contract awards and company announcements.</p>
     </div>
-    {SIGNUP_LIVE ? (
     <form action={SIGNUP.endpoint} method="post" data-signup>
       <input type="hidden" name="site" value={SIGNUP.site} />
       <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="website" tabindex="-1" value="" autocomplete="off" /></div>
@@ -28,19 +23,7 @@ const honeypot = 'b_fdebab77920a5ad885afd229c_88bca13b57'; // bot trap: must sta
       <div class="ts" data-sitekey={SIGNUP.turnstileSiteKey} data-theme="dark"></div>
       <p class="fine">Double opt-in: we send you one email to confirm. See <a href={`${b}/privacy-policy`}>Privacy</a>.</p>
     </form>
-    ) : (
-    <form action={action} method="post" target="_blank">
-      <input type="hidden" name="tags" value={tagId} />
-      <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name={honeypot} tabindex="-1" value="" /></div>
-      <label for="mce-EMAIL">Email address</label>
-      <div class="row">
-        <input id="mce-EMAIL" type="email" name="EMAIL" required placeholder="name@organisation.com" />
-        <button type="submit">Sign up</button>
-      </div>
-      <p class="fine">Double opt-in. You can unsubscribe at any time. See <a href={`${b}/privacy-policy`}>Privacy</a>.</p>
-    </form>
-    )}
-    {SIGNUP_LIVE && <Fragment set:html={`<script is:inline>
+    <Fragment set:html={`<script is:inline>
   // Turnstile loads only when someone clicks into the form: no request to Cloudflare for a visitor who just reads the page.
   (function () {
     var f = document.querySelector('form[data-signup]'); if (!f) return; var done = false;
@@ -51,7 +34,7 @@ const honeypot = 'b_fdebab77920a5ad885afd229c_88bca13b57'; // bot trap: must sta
       document.head.appendChild(s);
     });
   })();
-</script>`} />}
+</script>`} />
   </div>
 </section>
 
