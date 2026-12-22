@@ -1,0 +1,259 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const img = (p: string) => `${b}/images/${p}`;
+
+// Mask icons (bolt, laser) are single-colour SVGs tinted via CSS; the others are ready-made orange PNGs.
+const useCases = [
+  { title: 'High Power Electronics',        mask: img('icons/bolt.svg') },
+  { title: 'Optics & Lasers',               mask: img('icons/laser.svg') },
+  { title: 'Sensors',                       png:  img('icons/sensors.png') },
+  { title: 'Radiation Detectors',           png:  img('icons/radiation.png') },
+  { title: 'Energy & Quantum Technologies', png:  img('icons/quantum.png') },
+];
+const partners = [
+  { name: 'ESA',                              href: 'https://www.esa.int/',                                                                             logo: img('partners/esa.png'),         w: 188 },
+  { name: 'DLR – German Aerospace Center',    href: 'https://www.dlr.de/de',                                                                            logo: img('partners/dlr.png'),         w: 235 },
+  { name: 'BSGN – Business in Space Growth Network', href: 'https://bsgn.esa.int/',                                                                     logo: img('partners/bsgn.jpg'),        w: 159 },
+  { name: 'Plug and Play – Startup Lithuania', href: 'https://www.plugandplaytechcenter.com/innovation-services/our-programs/startup-lithuania-accelerator', logo: img('partners/plugandplay.png'), w: 256 },
+];
+---
+<Layout title="Semiconductor crystals grown in orbit">
+  <Nav active="home" />
+
+  <main>
+    <section class="hero" style={`background-image:url(${img('hero-crystal.png')})`}>
+      <h1 class="sr-only">Levion Materials: advanced materials made in space</h1>
+      <div class="hero-inner">
+        <img src={img('logo.svg')} alt="Levion" class="hero-logo" width="422" height="236" />
+        <p class="tagline">ADVANCED MATERIALS MADE IN SPACE</p>
+        <a class="cta" href="#vision">Discover the vision <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <ul class="facts" aria-label="At a glance">
+      <li><b>0 g</b><span>true microgravity, sustained in orbit</span></li>
+      <li><b>GROOVE</b><span>Mission #01, validation flight</span></li>
+      <li><b>ESA · DLR</b><span>backed by the European space ecosystem</span></li>
+    </ul>
+
+    <section class="vision" id="vision" style={`--v:url(${img('v-orange.png')})`}>
+      <div class="wrap">
+        <p class="label light"><i>01</i>THE VISION</p>
+        <h2>Materials Beyond Gravity</h2>
+        <p class="lead">Growing perfect crystals requires an environment Earth cannot provide.</p>
+        <p>Levion Materials is the advanced materials division of Starflight Dynamics GmbH, dedicated to crystal growth in true microgravity — achievable only in space.</p>
+      </div>
+    </section>
+
+    <section class="mission" id="mission">
+      <div class="wrap">
+        <p class="label"><i>02</i>THE MISSION</p>
+        <h2>Why Crystals Matter</h2>
+        <p class="lead">Many modern technologies rely on crystals – from electronics to lasers to sensors to energy systems.</p>
+        <p>The performance of these technologies depends on how perfect the crystal is.</p>
+      </div>
+      <ul class="cards">
+        {useCases.map(u => (
+          <li>
+            {u.mask
+              ? <span class="ico" style={`-webkit-mask-image:url(${u.mask});mask-image:url(${u.mask})`} aria-hidden="true"></span>
+              : <img src={u.png} alt="" width="82" height="79" />}
+            <span>{u.title}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="contrast" id="problem">
+      <div class="wrap">
+        <p class="label"><i>03</i>EARTH VS. ORBIT</p>
+        <h2>Gravity is the one variable<br />you cannot switch off</h2>
+      </div>
+      <div class="split">
+        <article class="problem" style={`background-image:url(${img('problem-gripper.png')})`}>
+          <div class="col">
+            <p class="label"><i>A</i>THE PROBLEM</p>
+            <h3>The Problem with Gravity</h3>
+            <p>On Earth, gravity constantly acts on molten materials during crystal growth.</p>
+            <p>This leads to:</p>
+            <ul>
+              <li>uneven composition</li>
+              <li>internal stress</li>
+              <li>defects &amp; imperfections on atomic up to macroscopic level</li>
+              <li>some material compositions with technological potential are impossible to create</li>
+            </ul>
+            <p><strong>Even in the best laboratories, gravity cannot be switched off.</strong></p>
+          </div>
+        </article>
+        <article class="solution" id="solution" style={`--v:url(${img('v-teal.png')})`}>
+          <div class="col">
+            <p class="label light"><i>B</i>THE SOLUTION</p>
+            <h3>The Change with Microgravity</h3>
+            <p>In microgravity, materials behave differently:</p>
+            <ul>
+              <li>no sedimentation</li>
+              <li>no buoyancy-driven convection</li>
+              <li>more uniform growth</li>
+            </ul>
+            <p>Crystals can form in a way that is impossible on Earth.</p>
+            <details>
+              <summary>Imagine cooking soup in a pot</summary>
+              <p>On Earth, hot liquid rises, cool liquid sinks, ingredients drift, and every change in temperature restirs the pot. The same forces shape molten material during crystal growth — and they cannot be switched off in a lab. In orbit, those forces vanish. The soup stays still. Heat moves through it without convection. Crystals can form without the turbulence that defines them on Earth.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="traction" id="traction">
+      <div class="wrap">
+        <img src={img('groove-patch.jpg')} alt="GROOVE mission patch" width="354" height="496" class="patch" />
+        <div class="text">
+          <p class="label light"><i>04</i>TRACTION</p>
+          <h2>GROOVE</h2>
+          <h3>Growth Parameter Observation &amp; Validation Experiment</h3>
+          <p>Levion’s first in-space materials mission, developed in the ESA Business Space Generation Network (BSGN) accelerator.</p>
+          <p>Mission #01 prepares the validation flight for Levion’s microgravity crystal growth process.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space" id="space" style={`background-image:url(${img('earth-band.jpg')})`}>
+      <div class="wrap">
+        <p class="label light"><i>05</i>TRUE MICROGRAVITY ONLY EXISTS IN SPACE</p>
+        <h2>Why Space is essential</h2>
+        <p>Drop towers, parabolic flights, sounding rockets, or simulations can reduce gravity — but only for seconds.</p>
+        <p>Only in orbit can microgravity be sustained for days, weeks, or longer.</p>
+        <p class="strong">Space is not a shortcut. It is a requirement.</p>
+      </div>
+    </section>
+
+    <section class="partners" id="partners">
+      <div class="wrap">
+        <p class="label"><i>06</i>THANKS TO OUR</p>
+        <h2>Partners &amp; Supporters</h2>
+        <ul>
+          {partners.map(p => (
+            <li><a href={p.href} target="_blank" rel="noopener" aria-label={p.name}><img src={p.logo} alt={p.name} style={`width:${p.w}px`} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  section { position: relative; }
+  h2 { font-size: clamp(34px, 4.8vw, 58px); letter-spacing: -.015em; margin-bottom: 28px; }
+  .wrap { max-width: 1080px; }
+  .lead { font-size: clamp(18px, 1.8vw, 22px); font-weight: 400; line-height: 1.5; }
+  p { font-size: 16px; }
+
+  /* section label: number + beam rule */
+  .label { display: flex; align-items: center; gap: 14px; letter-spacing: .26em; }
+  .label i { font-style: normal; font-weight: 700; color: var(--orange); }
+  .label::after { content: ''; width: 56px; height: 2px; background: var(--beam); background: linear-gradient(90deg, var(--teal), var(--orange)); }
+  .label.light { color: #fff; }
+  .label.light i { color: #ffb27a; }
+
+  /* hero */
+  .hero { background-size: cover; background-position: center top; min-height: min(78vw, 880px); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(180deg, transparent, rgba(4,60,83,.28)); pointer-events: none; }
+  .hero-inner { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); text-align: center; width: min(460px, 82vw); z-index: 1; }
+  .hero-logo { width: 100%; height: auto; margin: 0 auto; filter: drop-shadow(0 6px 24px rgba(255,255,255,.7)); }
+  .tagline { margin: 14px 0 22px; color: var(--rust); letter-spacing: .3em; font-size: clamp(11px, 1.2vw, 14px); font-family: var(--font-head); font-weight: 700; }
+  .cta { display: inline-block; font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--teal); padding: 13px 26px; border-radius: 999px; transition: background .25s var(--ease), transform .25s var(--ease); }
+  .cta:hover { background: var(--orange); transform: translateY(-2px); }
+
+  /* facts strip overlapping the hero */
+  .facts { list-style: none; position: relative; z-index: 2; max-width: 980px; margin: -56px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border-radius: 10px; box-shadow: 0 18px 50px rgba(4,60,83,.22); border-top: 3px solid transparent; border-image: linear-gradient(90deg, var(--teal), var(--orange)) 1; }
+  .facts li { padding: 26px 22px; display: flex; flex-direction: column; gap: 4px; }
+  .facts li + li { border-left: 1px solid var(--border-subtle); }
+  .facts b { font-family: var(--font-head); font-size: 26px; color: var(--teal); letter-spacing: .01em; }
+  .facts span { font-size: 13px; color: var(--text-soft); }
+
+  /* vision */
+  .vision { background: linear-gradient(120deg, #8e3200 0%, var(--rust) 45%, var(--orange) 140%) ; color: #fff; padding: 170px 0 140px; margin-top: -56px; overflow: hidden; }
+  .vision::before { content: ''; position: absolute; inset: 0; background: var(--v) no-repeat right -40px bottom / auto 110%; opacity: .55; }
+  .vision .wrap { position: relative; }
+  .vision h2 { color: #fff; }
+  .vision .wrap > p:not(.label) { max-width: 520px; }
+
+  /* mission */
+  .mission { padding: 120px 0 100px; background: var(--surface-1); }
+  .mission h2 { color: var(--teal); }
+  .mission .wrap > p:not(.label) { max-width: 560px; }
+  .cards { list-style: none; margin: 56px auto 0; padding: 0 24px; max-width: 1080px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .cards li { background: #fff; border-radius: 10px; border-top: 3px solid var(--orange); box-shadow: 0 6px 24px rgba(4,60,83,.10); padding: 28px 12px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; min-height: 190px; justify-content: center; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
+  .cards li:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(4,60,83,.2); border-color: var(--teal); }
+  .cards img { width: 52px; height: auto; }
+  .ico { width: 52px; height: 52px; background: var(--orange); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
+  .cards span:last-child { font-family: var(--font-head); font-size: 12px; font-weight: 700; color: var(--teal); letter-spacing: .06em; text-transform: uppercase; line-height: 1.3; }
+
+  /* problem vs solution as one comparison */
+  .contrast { padding: 120px 0 0; }
+  .contrast > .wrap { margin-bottom: 64px; }
+  .contrast h2 { color: var(--teal); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; }
+  .split article { padding: 90px clamp(24px, 5vw, 72px); position: relative; overflow: hidden; }
+  .split h3 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 18px; }
+  .split ul { margin: 0 0 1em; padding-left: 1.2em; }
+  .split li { margin-bottom: 4px; }
+  .split .col { max-width: 440px; position: relative; }
+  .problem { background-color: #e9ecef; background-size: auto 100%; background-repeat: no-repeat; background-position: -60px center; }
+  .problem { padding-left: 24px; padding-right: 24px; }
+  .problem .col { margin-left: clamp(150px, 22vw, 300px); max-width: none; background: transparent; padding: 8px 0 8px 28px; border-left: 3px solid var(--rust); }
+  .problem h3 { color: var(--rust); }
+  .solution { background: var(--teal); color: #fff; }
+  .solution::before { content: ''; position: absolute; inset: 0; background: var(--v) no-repeat right -60px bottom / auto 100%; opacity: .5; }
+  .solution h3 { color: #fff; }
+  .solution details { margin-top: 18px; border-top: 1px solid rgba(255,255,255,.25); padding-top: 14px; }
+  .solution summary { cursor: pointer; font-family: var(--font-head); font-weight: 700; letter-spacing: .04em; color: #ffb27a; }
+  .solution details p { margin-top: 12px; font-size: 15px; }
+
+  /* traction */
+  .traction { padding: 130px 0; background: linear-gradient(135deg, #03293a 0%, var(--teal) 100%); color: #fff; overflow: hidden; }
+  .traction .wrap { display: flex; gap: 56px; align-items: center; }
+  .patch { width: 240px; height: auto; flex: none; border-radius: 8px; box-shadow: 0 24px 60px rgba(0,0,0,.5); transform: rotate(-3deg); }
+  .traction .text { max-width: 560px; }
+  .traction h2 { color: #ffb27a; margin-bottom: 8px; }
+  .traction h3 { color: #fff; font-size: 20px; font-weight: 400; margin-bottom: 20px; }
+
+  /* space */
+  .space { background-color: #0b1220; background-size: cover; background-position: center; color: #fff; padding: 160px 0 180px; isolation: isolate; }
+  .space::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3,20,32,.85) 0%, rgba(3,20,32,.45) 60%, rgba(0,0,0,.15) 100%); }
+  .space h2 { color: #fff; }
+  .space .wrap > p:not(.label) { max-width: 520px; }
+  .space .strong { font-family: var(--font-head); font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.3; margin-top: 28px; padding-left: 18px; border-left: 3px solid var(--orange); }
+
+  /* partners */
+  .partners { padding: 120px 0 130px; }
+  .partners h2 { color: var(--teal); }
+  .partners ul { list-style: none; margin: 44px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 36px 64px; align-items: center; }
+  .partners li img { max-width: 100%; height: auto; filter: grayscale(1); opacity: .7; transition: filter .3s var(--ease), opacity .3s var(--ease); }
+  .partners li a:hover img, .partners li a:focus-visible img { filter: none; opacity: 1; }
+
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .split { grid-template-columns: 1fr; }
+    .problem .col { margin: 0; }
+    .problem { background-position: left top; background-size: cover; }
+    .problem .col { background: rgba(255,255,255,.88); padding: 24px; }
+    .traction .wrap { flex-direction: column; align-items: flex-start; }
+    .facts { grid-template-columns: 1fr; margin-top: -30px; }
+    .facts li + li { border-left: 0; border-top: 1px solid var(--border-subtle); }
+    .vision { margin-top: -30px; padding-top: 120px; }
+  }
+  @media (max-width: 640px) {
+    .hero { min-height: 380px; background-position: 50% 80%; }
+    .hero-inner { top: 6%; width: 62vw; }
+    .cta { padding: 10px 18px; font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cards li, .cta, .partners li img { transition: none; } }
+</style>

@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Layout title="You are subscribed" description="Thank you. You will receive Levion Materials news and announcements. Every newsletter has an unsubscribe link.">
+  <Nav active="" />
+
+  <main class="nf">
+    <h1>You are subscribed</h1>
+    <p>Thank you. You will receive Levion Materials news and announcements. Every newsletter has an unsubscribe link.</p>
+    <p><a href={`${b}/`}>Back to the home page</a></p>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .nf { max-width: 960px; margin: 0 auto; padding: 160px 24px 120px; }
+  .nf h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 300; margin: 0 0 20px; }
+  .nf p { font-size: 16px; line-height: 1.7; font-weight: 300; color: var(--text-secondary); }
+  .nf a { color: var(--accent); }
+</style>

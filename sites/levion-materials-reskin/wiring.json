@@ -1,0 +1,46 @@
+{
+  "slug": "levion-materials-reskin",
+  "name": "Levion Materials (reskin proposal)",
+  "accent": "#d96502",
+  "contact": "lab@levion-materials.com",
+  "stage": 2,
+  "sandbox_url": "pbau3r-sfdy.github.io/WebsiteMocker/levion-materials-reskin",
+  "newsletter": {
+    "service": "listmonk",
+    "endpoint": "https://newsletter.starflight-dynamics.com/subscribe",
+    "site": "levion",
+    "list": "Levion - L3 - Community",
+    "doi": true,
+    "captcha": "turnstile",
+    "status": "configured",
+    "note": "Own Listmonk via relay; website signups only ever join the L3 Community list (Mailchimp retired 5 Dec 2026)"
+  },
+  "socials": {
+    "linkedin": "https://www.linkedin.com/company/levion-materials/",
+    "instagram": "https://www.instagram.com/levion_materials/",
+    "status": "set"
+  },
+  "forms": {
+    "contact": {
+      "service": "web3forms",
+      "status": "configured",
+      "note": "Shares the SFDY Web3Forms key (same mailbox); subject marks Levion messages"
+    },
+    "newsletter_signup": {
+      "service": "listmonk",
+      "status": "configured"
+    }
+  },
+  "legal": {
+    "impressum": "complete",
+    "privacy": "complete"
+  },
+  "robots": "disallow",
+  "capture": "levion-wix-2026-10-24",
+  "notes": "Reskin proposal for the home page of www.levion-materials.com (22 Dec 2026). Sandbox only, no production path. Copy of sites/levion-materials; only src/pages/index.astro is restyled.",
+  "jobs": {
+    "template": "sfdy",
+    "path": "/<slug> (original permalink kept)"
+  },
+  "template": true
+}
