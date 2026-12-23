@@ -1,0 +1,425 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+
+const { hero = 'a' } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+const img = (p: string) => `${b}/images/${p}`;
+
+// Mask icons (bolt, laser) are single-colour SVGs tinted via CSS; the others are ready-made orange PNGs.
+const useCases = [
+  { title: 'High Power Electronics',        mask: img('icons/bolt.svg') },
+  { title: 'Optics & Lasers',               mask: img('icons/laser.svg') },
+  { title: 'Sensors',                       png:  img('icons/sensors.png') },
+  { title: 'Radiation Detectors',           png:  img('icons/radiation.png') },
+  { title: 'Energy & Quantum Technologies', png:  img('icons/quantum.png') },
+];
+const partners = [
+  { name: 'ESA',                              href: 'https://www.esa.int/',                                                                             logo: img('partners/esa.png'),         w: 188 },
+  { name: 'DLR – German Aerospace Center',    href: 'https://www.dlr.de/de',                                                                            logo: img('partners/dlr.png'),         w: 235 },
+  { name: 'BSGN – Business in Space Growth Network', href: 'https://bsgn.esa.int/',                                                                     logo: img('partners/bsgn.jpg'),        w: 159 },
+  { name: 'Plug and Play – Startup Lithuania', href: 'https://www.plugandplaytechcenter.com/innovation-services/our-programs/startup-lithuania-accelerator', logo: img('partners/plugandplay.png'), w: 256 },
+];
+---
+<Layout title="Semiconductor crystals grown in orbit">
+  <Nav active="home" clear />
+
+  <main>
+    {hero === 'b' ? (
+    <!-- HERO B (clean): one headline, one crystal, one action -->
+    <section class="hero clean" id="top">
+      <h1 class="sr-only">Levion Materials: advanced materials made in space</h1>
+      <div class="blade" style={`background-image:url(${img('v-gradient.png')})`} aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="tagline">ADVANCED MATERIALS MADE IN SPACE</p>
+        <p class="headline" aria-hidden="true">Materials <span class="grad">beyond gravity</span></p>
+      </div>
+      <img class="crystal" src={img('hero-crystal.png')} alt="A silicon crystal floating in microgravity" width="1440" height="917" />
+      <a class="cta" href="#lab">Switch gravity off <span aria-hidden="true">↓</span></a>
+    </section>
+    ) : (
+    <!-- HERO A: the crystal levitates in front of the brand blade -->
+    <section class="hero" id="top">
+      <h1 class="sr-only">Levion Materials: advanced materials made in space</h1>
+      <div class="blade" style={`background-image:url(${img('v-gradient.png')})`} aria-hidden="true"></div>
+      <p class="mega" aria-hidden="true"><span>BEYOND</span><span>GRAVITY</span></p>
+      <img class="crystal" src={img('hero-crystal.png')} alt="A silicon crystal floating in microgravity" width="1440" height="917" />
+      <div class="hero-copy">
+        <p class="tagline">ADVANCED MATERIALS MADE IN SPACE</p>
+        <a class="cta" href="#lab">Switch gravity off <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="scroll" aria-hidden="true"><i></i>SCROLL</p>
+    </section>
+    )}
+
+    <!-- VISION -->
+    <section class="vision night" id="vision" style={`--v:url(${img('v-orange.png')})`}>
+      <div class="wrap">
+        <p class="label"><i>01</i>THE VISION</p>
+        <h2>Materials<br /><em>Beyond</em> Gravity</h2>
+        <div class="two">
+          <p class="lead">Growing perfect crystals requires an environment Earth cannot provide.</p>
+          <p>Levion Materials is the advanced materials division of Starflight Dynamics GmbH, dedicated to crystal growth in true microgravity — achievable only in space.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section class="mission night" id="mission">
+      <div class="wrap">
+        <p class="label"><i>02</i>THE MISSION</p>
+        <h2>Why Crystals Matter</h2>
+        <div class="two">
+          <p class="lead">Many modern technologies rely on crystals – from electronics to lasers to sensors to energy systems.</p>
+          <p>The performance of these technologies depends on how perfect the crystal is.</p>
+        </div>
+      </div>
+      <ul class="cards">
+        {useCases.map((u, i) => (
+          <li>
+            <small>0{i + 1}</small>
+            {u.mask
+              ? <span class="ico" style={`-webkit-mask-image:url(${u.mask});mask-image:url(${u.mask})`} aria-hidden="true"></span>
+              : <img src={u.png} alt="" width="82" height="79" />}
+            <span>{u.title}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- GRAVITY LAB: problem and solution as one interactive piece -->
+    <section class="lab night" id="lab">
+      <div class="wrap">
+        <p class="label"><i>03</i>EARTH VS. ORBIT</p>
+        <h2>Turn gravity <em>off.</em></h2>
+        <p class="hint">Start on Earth at 1 g, then drag right to switch gravity off. Every dot is an atom-scale building block of a melt.</p>
+      </div>
+
+      <div class="lab-grid wrap">
+        <figure class="sim">
+          <canvas id="sim" width="900" height="520" role="img" aria-label="Particle simulation: at 1 g particles sink and swirl and clump, at 0 g they settle into a perfect lattice"></canvas>
+          <div class="readout">
+            <output id="g-out" for="g">1.00 g</output>
+            <span id="g-state">EARTH</span>
+          </div>
+        </figure>
+
+        <div class="panel">
+          <label class="slider" for="g">
+            <span>GRAVITY &nbsp;→&nbsp; DRAG TO SWITCH OFF</span>
+            <input id="g" type="range" min="0" max="100" value="0" step="1" aria-label="Gravity: drag right to switch gravity off" />
+            <span class="ends"><b>1 g · EARTH</b><b>0 g · ORBIT</b></span>
+          </label>
+
+          <article class="state earth" id="st-earth">
+            <h3>The Problem with Gravity</h3>
+            <p>On Earth, gravity constantly acts on molten materials during crystal growth.</p>
+            <p>This leads to:</p>
+            <ul>
+              <li>uneven composition</li>
+              <li>internal stress</li>
+              <li>defects &amp; imperfections on atomic up to macroscopic level</li>
+              <li>some material compositions with technological potential are impossible to create</li>
+            </ul>
+            <p><strong>Even in the best laboratories, gravity cannot be switched off.</strong></p>
+          </article>
+
+          <article class="state orbit" id="st-orbit">
+            <h3>The Change with Microgravity</h3>
+            <p>In microgravity, materials behave differently:</p>
+            <ul>
+              <li>no sedimentation</li>
+              <li>no buoyancy-driven convection</li>
+              <li>more uniform growth</li>
+            </ul>
+            <p>Crystals can form in a way that is impossible on Earth.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="wrap soup">
+        <p>Imagine cooking soup in a pot. On Earth, hot liquid rises, cool liquid sinks, ingredients drift, and every change in temperature restirs the pot. The same forces shape molten material during crystal growth — and they cannot be switched off in a lab. In orbit, those forces vanish. The soup stays still. Heat moves through it without convection. Crystals can form without the turbulence that defines them on Earth.</p>
+      </div>
+    </section>
+
+    <!-- TRACTION -->
+    <section class="traction" id="traction">
+      <p class="ghost" aria-hidden="true">GROOVE</p>
+      <div class="wrap">
+        <img src={img('groove-patch.jpg')} alt="GROOVE mission patch" width="354" height="496" class="patch" />
+        <div class="text">
+          <p class="label"><i>04</i>TRACTION</p>
+          <h2>GROOVE</h2>
+          <h3>Growth Parameter Observation &amp; Validation Experiment</h3>
+          <p>Levion’s first in-space materials mission, developed in the ESA Business Space Generation Network (BSGN) accelerator.</p>
+          <p>Mission #01 prepares the validation flight for Levion’s microgravity crystal growth process.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPACE -->
+    <section class="space" id="space" style={`background-image:url(${img('earth-band.jpg')})`}>
+      <div class="wrap">
+        <p class="label"><i>05</i>TRUE MICROGRAVITY ONLY EXISTS IN SPACE</p>
+        <h2>Why Space is essential</h2>
+        <div class="vs" aria-hidden="true">
+          <div><b>seconds</b><span>drop towers · parabolic flights · sounding rockets</span></div>
+          <div class="arrow">→</div>
+          <div class="hot"><b>days, weeks+</b><span>orbit</span></div>
+        </div>
+        <p>Drop towers, parabolic flights, sounding rockets, or simulations can reduce gravity — but only for seconds.</p>
+        <p>Only in orbit can microgravity be sustained for days, weeks, or longer.</p>
+        <p class="strong">Space is not a shortcut. It is a requirement.</p>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="partners" id="partners">
+      <div class="wrap">
+        <p class="label"><i>06</i>THANKS TO OUR</p>
+        <h2>Partners &amp; Supporters</h2>
+        <ul>
+          {partners.map(p => (
+            <li><a href={p.href} target="_blank" rel="noopener" aria-label={p.name}><img src={p.logo} alt={p.name} style={`width:${p.w}px`} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="variant-switch" aria-label="Hero variant (proposal only)">
+    <span>HERO</span>
+    <a href={`${b}/`} aria-current={hero === 'a' ? 'true' : undefined}>A · busy</a>
+    <a href={`${b}/hero-clean`} aria-current={hero === 'b' ? 'true' : undefined}>B · clean</a>
+  </nav>
+  <Footer />
+</Layout>
+
+<script>
+  // Gravity lab: particles sink, swirl and clump at 1 g, and settle into a hex lattice at 0 g.
+  const cv = document.getElementById('sim') as HTMLCanvasElement | null;
+  const slider = document.getElementById('g') as HTMLInputElement | null;
+  if (cv && slider) {
+    const ctx = cv.getContext('2d')!;
+    const W = cv.width, H = cv.height;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cols = 18, rows = 10, N = cols * rows;
+    const sx = 38, sy = 38 * 0.866;
+    const ox = (W - (cols - 1) * sx - sx / 2) / 2, oy = (H - (rows - 1) * sy) / 2 + 36;
+    type P = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; r: number };
+    const ps: P[] = [];
+    for (let i = 0; i < N; i++) {
+      const c = i % cols, r = Math.floor(i / cols);
+      const tx = ox + c * sx + (r % 2 ? sx / 2 : 0), ty = oy + r * sy;
+      ps.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, tx, ty, r: 3 + Math.random() * 2.5 });
+    }
+    let g = 1, target = 1, t = 0;
+    const out = document.getElementById('g-out')!, st = document.getElementById('g-state')!;
+    const earth = document.getElementById('st-earth')!, orbit = document.getElementById('st-orbit')!;
+
+    function setUi() {
+      out.textContent = g.toFixed(2) + ' g';
+      st.textContent = g > 0.66 ? 'EARTH' : g > 0.15 ? 'REDUCED' : 'ORBIT';
+      earth.style.opacity = String(Math.min(1, Math.max(0, (g - 0.5) * 6)));
+      orbit.style.opacity = String(Math.min(1, Math.max(0, (0.5 - g) * 6)));
+      earth.style.transform = `translateY(${(1 - g) * -8}px)`;
+      orbit.style.transform = `translateY(${g * 8}px)`;
+    }
+    slider.addEventListener('input', () => { target = 1 - Number(slider.value) / 100; if (reduce) { g = target; frame(); } });
+
+    function frame() {
+      t += 0.016;
+      g += (target - g) * 0.08;
+      const lat = Math.pow(1 - g, 2.2);
+      for (const p of ps) {
+        // gravity + thermal convection roll (scaled by g)
+        p.vy += g * 0.22;
+        const cx = W / 2, cy = H / 2;
+        p.vx += (-(p.y - cy) / H) * g * 0.35;
+        p.vy += ((p.x - cx) / W) * g * 0.35;
+        p.vx += (Math.random() - 0.5) * (0.12 + g * 0.35);
+        p.vy += (Math.random() - 0.5) * (0.12 + g * 0.35);
+        // lattice attraction at low g
+        p.vx += (p.tx - p.x) * 0.012 * lat;
+        p.vy += (p.ty - p.y) * 0.012 * lat;
+        p.vx *= 0.93 - 0.05 * lat; p.vy *= 0.93 - 0.05 * lat;
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 6) { p.x = 6; p.vx *= -0.5; } if (p.x > W - 6) { p.x = W - 6; p.vx *= -0.5; }
+        if (p.y < 6) { p.y = 6; p.vy *= -0.5; } if (p.y > H - 6) { p.y = H - 6; p.vy *= -0.3; }
+      }
+      ctx.clearRect(0, 0, W, H);
+      // lattice bonds
+      if (lat > 0.25) {
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(0,253,255,${Math.min(0.5, lat * 0.55)})`;
+        ctx.beginPath();
+        for (let i = 0; i < N; i++) {
+          const a = ps[i], c = i % cols;
+          if (c < cols - 1) { const b = ps[i + 1]; ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
+          if (i + cols < N) { const b = ps[i + cols]; ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
+        }
+        ctx.stroke();
+      }
+      for (const p of ps) {
+        const heat = Math.min(1, Math.hypot(p.vx, p.vy) / 3);
+        const mix = lat;                       // 0 = orange melt, 1 = cyan crystal
+        const r = Math.round(217 * (1 - mix) + 0 * mix), gr = Math.round((101 + heat * 80) * (1 - mix) + 253 * mix), b = Math.round(2 * (1 - mix) + 255 * mix);
+        ctx.fillStyle = `rgb(${r},${gr},${b})`;
+        ctx.shadowColor = `rgba(${r},${gr},${b},.7)`; ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 - 0.25 * lat), 0, 6.283); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      setUi();
+      if (!reduce) requestAnimationFrame(frame);
+    }
+
+    // Starts at 1 g. The visitor turns gravity off.
+    frame();
+  }
+
+  // Hero: crystal drifts against the page scroll.
+  const crystal = document.querySelector('.crystal') as HTMLElement | null;
+  if (crystal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('scroll', () => { crystal.style.setProperty('--sy', String(Math.min(scrollY, 900) * -0.12) + 'px'); }, { passive: true });
+  }
+</script>
+
+<style>
+  section { position: relative; }
+  em { font-style: normal; background: linear-gradient(90deg, #00FDFF, var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h2 { font-weight: 800; font-size: clamp(40px, 7vw, 104px); line-height: .98; letter-spacing: -.03em; margin-bottom: 36px; }
+  .wrap { max-width: 1180px; }
+  .lead { font-size: clamp(20px, 2.2vw, 28px); font-weight: 400; line-height: 1.4; }
+  .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 80px); max-width: 960px; }
+  .label { display: flex; align-items: center; gap: 14px; letter-spacing: .3em; color: #9ee8f2; }
+  .label::after { content: ''; width: 72px; height: 2px; background: linear-gradient(90deg, #00FDFF, var(--orange)); }
+  .label i { font-style: normal; color: var(--orange); }
+  .night { background: #031a26; color: #e9f1f5; }
+  .night h2 { color: #fff; }
+
+  /* HERO */
+  .hero { min-height: max(100svh, 640px); overflow: hidden; background: radial-gradient(80% 60% at 50% 55%, #fff 0%, #eef1f4 55%, #d8dee3 100%); display: grid; place-items: center; }
+  .blade { position: absolute; left: 50%; top: 4%; width: min(150vw, 1900px); aspect-ratio: 665/325; transform: translateX(-50%); background-size: contain; background-repeat: no-repeat; opacity: .5; }
+  .mega { position: absolute; left: 0; right: 0; top: 26%; margin: 0; text-align: center; font-family: var(--font-head); font-weight: 800; font-size: clamp(64px, 16.5vw, 270px); line-height: .84; letter-spacing: -.04em; color: rgba(4,60,83,.16); }
+  .mega span { display: block; }
+  .mega span:last-child { color: rgba(183,65,1,.2); }
+  .crystal { position: absolute; left: 50%; bottom: -4%; width: min(130vw, 1700px); max-width: none; transform: translate(-50%, var(--sy, 0px)); mix-blend-mode: multiply; animation: float 7s ease-in-out infinite; pointer-events: none; }
+  @keyframes float { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 26px; } }
+  .hero-copy { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; z-index: 2; }
+  .tagline { margin: 0 0 20px; color: var(--teal); letter-spacing: .38em; font-family: var(--font-head); font-weight: 700; font-size: clamp(11px, 1.2vw, 14px); }
+  .cta { display: inline-block; font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #fff; background: linear-gradient(90deg, var(--teal), var(--link)); padding: 16px 34px; border-radius: 999px; box-shadow: 0 12px 30px rgba(4,60,83,.35); transition: transform .25s var(--ease), background .25s; }
+  .cta:hover { background: linear-gradient(90deg, var(--rust), var(--orange)); transform: translateY(-3px); }
+  .scroll { position: absolute; right: 32px; bottom: 40px; margin: 0; font-family: var(--font-head); font-size: 10px; letter-spacing: .3em; writing-mode: vertical-rl; color: var(--teal); display: flex; align-items: center; gap: 12px; }
+  .scroll i { width: 1px; height: 64px; background: linear-gradient(var(--teal), transparent); animation: drip 2.2s ease-in-out infinite; transform-origin: top; }
+  @keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* VISION */
+  .vision { padding: 190px 0 170px; overflow: hidden; background: #031a26; clip-path: none; margin-top: -2px; }
+  .vision::before { content: ''; position: absolute; right: -8vw; top: 0; width: 60vw; height: 100%; background: var(--v) no-repeat right center / contain; opacity: .22; }
+  .vision .wrap { position: relative; }
+  .vision h2 { font-size: clamp(52px, 10vw, 150px); }
+
+  /* MISSION */
+  .mission { padding: 40px 0 90px; background: linear-gradient(180deg, #031a26, #052b3d); }
+  .mission h2 { font-size: clamp(40px, 6.4vw, 92px); }
+  .cards { list-style: none; margin: 70px auto 0; padding: 0 24px; max-width: 1180px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+  .cards li { position: relative; padding: 36px 22px 30px; min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); transition: background .35s var(--ease), transform .35s var(--ease), border-color .35s; overflow: hidden; }
+  .cards li::before { content: ''; position: absolute; inset: auto 0 0 0; height: 3px; background: linear-gradient(90deg, #00FDFF, var(--orange)); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+  .cards li:hover { background: rgba(255,255,255,.09); transform: translateY(-10px); border-color: rgba(0,253,255,.4); }
+  .cards li:hover::before { transform: scaleX(1); }
+  .cards small { position: absolute; top: 18px; left: 22px; font-family: var(--font-mono); letter-spacing: .2em; color: rgba(255,255,255,.4); font-size: 11px; }
+  .cards img { width: 64px; height: auto; margin-bottom: auto; margin-top: 30px; }
+  .ico { width: 64px; height: 64px; background: var(--orange); margin-bottom: auto; margin-top: 30px; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: left; mask-position: left; }
+  .cards li > span:last-child { font-family: var(--font-head); font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #fff; line-height: 1.25; }
+
+  /* LAB */
+  .lab { padding: 60px 0 130px; background: linear-gradient(180deg, #052b3d, #031a26 40%); }
+  .hint { color: #9ee8f2; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-top: -10px; }
+  .lab-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: 40px; }
+  .sim { margin: 0; position: relative; border: 1px solid rgba(255,255,255,.14); background: radial-gradient(90% 90% at 50% 40%, #0a3f58 0%, #02121b 100%); box-shadow: inset 0 0 80px rgba(0,0,0,.6), 0 30px 80px rgba(0,0,0,.5); }
+  .sim canvas { width: 100%; height: auto; display: block; }
+  .readout { position: absolute; left: 22px; top: 18px; display: flex; flex-direction: column; font-family: var(--font-mono); }
+  .readout output { font-size: clamp(30px, 4vw, 56px); font-weight: 700; color: #fff; letter-spacing: -.02em; }
+  .readout span { font-size: 11px; letter-spacing: .3em; color: var(--orange); }
+  .panel { position: relative; }
+  .slider { display: block; margin-bottom: 36px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .25em; color: #9ee8f2; }
+  .slider input { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; margin: 18px 0 10px; border-radius: 6px; background: linear-gradient(90deg, var(--orange), #00FDFF); outline-offset: 8px; }
+  .slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 4px solid #031a26; box-shadow: 0 0 0 2px #fff, 0 6px 18px rgba(0,0,0,.5); cursor: grab; }
+  .slider input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid #031a26; box-shadow: 0 0 0 2px #fff; cursor: grab; }
+  .ends { display: flex; justify-content: space-between; }
+  .ends b { font-weight: 500; letter-spacing: .15em; font-size: 10px; color: rgba(255,255,255,.6); }
+  .state { transition: opacity .35s linear, transform .35s var(--ease); }
+  .state.orbit { position: absolute; left: 0; right: 0; top: 96px; opacity: 0; }
+  .state h3 { font-size: clamp(24px, 2.6vw, 36px); margin-bottom: 14px; }
+  .earth h3 { color: #ff9a55; }
+  .orbit h3 { color: #00FDFF; }
+  .state ul { padding-left: 1.2em; margin: 0 0 1em; }
+  .state li { margin-bottom: 4px; }
+  .soup { margin-top: 70px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); }
+  .soup p { max-width: 760px; color: rgba(233,241,245,.78); font-size: 15px; }
+
+  /* TRACTION */
+  .traction { padding: 150px 0; overflow: hidden; background: linear-gradient(110deg, var(--rust) 0%, var(--orange) 70%, #f08a2b 100%); color: #fff; }
+  .ghost { position: absolute; left: -2vw; top: 50%; transform: translateY(-50%); margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 31vw; line-height: .8; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.22); white-space: nowrap; pointer-events: none; }
+  .traction .wrap { position: relative; display: flex; gap: 64px; align-items: center; }
+  .patch { width: 260px; height: auto; flex: none; border-radius: 10px; box-shadow: 0 30px 70px rgba(60,20,0,.55); transform: rotate(-5deg); transition: transform .5s var(--ease); }
+  .patch:hover { transform: rotate(0) scale(1.04); }
+  .traction .label { color: #fff; }
+  .traction .label i { color: #031a26; }
+  .traction .label::after { background: #fff; }
+  .traction h2 { color: #fff; font-size: clamp(56px, 9vw, 130px); margin-bottom: 8px; }
+  .traction h3 { font-size: 20px; font-weight: 400; margin-bottom: 22px; color: #fff; }
+  .traction .text { max-width: 600px; }
+
+  /* SPACE */
+  .space { background-color: #02080d; background-size: cover; background-position: center bottom; color: #fff; padding: 170px 0 220px; isolation: isolate; }
+  .space::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #031a26 0%, rgba(2,8,13,.55) 40%, rgba(2,8,13,.15) 100%); }
+  .space h2 { color: #fff; }
+  .space .wrap > p:not(.label) { max-width: 560px; }
+  .space .strong { font-family: var(--font-head); font-weight: 800; font-size: clamp(26px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -.01em; margin-top: 36px; padding-left: 22px; border-left: 4px solid var(--orange); }
+  .vs { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin: 0 0 44px; font-family: var(--font-head); }
+  .vs b { display: block; font-size: clamp(30px, 5vw, 64px); line-height: 1; letter-spacing: -.02em; color: rgba(255,255,255,.5); font-weight: 800; }
+  .vs .hot b { color: #00FDFF; text-shadow: 0 0 40px rgba(0,253,255,.5); }
+  .vs span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .vs .arrow { font-size: 40px; color: var(--orange); }
+
+  /* PARTNERS */
+  .partners { padding: 130px 0 140px; background: #f4f6f8; }
+  .partners h2 { color: var(--teal); font-size: clamp(36px, 5vw, 72px); }
+  .partners .label { color: #055f84; }
+  .partners .label::after { background: linear-gradient(90deg, var(--teal), var(--orange)); }
+  .partners ul { list-style: none; margin: 50px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center; }
+  .partners li img { max-width: 100%; height: auto; filter: grayscale(1); opacity: .65; transition: filter .3s, opacity .3s; }
+  .partners li a:hover img, .partners li a:focus-visible img { filter: none; opacity: 1; }
+
+
+  /* HERO B: clean */
+  .hero.clean { background: radial-gradient(70% 60% at 50% 62%, #fff 0%, #eef1f4 55%, #d8dee3 100%); }
+  .clean .blade { top: auto; bottom: -6%; width: min(110vw, 1400px); opacity: .28; }
+  .clean .hero-copy { top: 21%; bottom: auto; }
+  .clean .tagline { margin-bottom: 14px; color: var(--teal); }
+  .clean .headline { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: clamp(40px, 6.6vw, 104px); line-height: 1; letter-spacing: -.035em; color: var(--teal); }
+  .clean .grad { background: linear-gradient(90deg, var(--teal), var(--rust) 70%, var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .clean .crystal { bottom: -10%; width: min(116vw, 1500px); }
+  .clean .cta { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); z-index: 2; }
+  .clean .cta:hover { transform: translate(-50%, -3px); }
+  .variant-switch { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: flex; gap: 4px; align-items: center; padding: 6px; border-radius: 999px; background: rgba(3,26,38,.92); color: #9ee8f2; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; box-shadow: 0 8px 28px rgba(0,0,0,.4); }
+  .variant-switch span { padding: 0 10px; }
+  .variant-switch a { padding: 8px 14px; border-radius: 999px; color: #fff; }
+  .variant-switch a[aria-current] { background: linear-gradient(90deg, #00FDFF, var(--orange)); color: #031a26; font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .two, .lab-grid { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .cards li { min-height: 200px; }
+    .traction .wrap { flex-direction: column; align-items: flex-start; }
+    .state.orbit { top: 100px; }
+    .scroll { display: none; }
+    .crystal { width: 240vw; bottom: 2%; }
+    .mega { top: 18%; }
+    .clean .hero-copy { top: 14%; }
+    .clean .crystal { width: 220vw; }
+  }
+  @media (prefers-reduced-motion: reduce) { .crystal, .scroll i { animation: none; } .cards li, .patch, .cta { transition: none; } }
+</style>
