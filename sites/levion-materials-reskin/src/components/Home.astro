@@ -57,11 +57,8 @@ const partners = [
     <section class="vision night" id="vision" style={`--v:url(${img('v-orange.png')})`}>
       <div class="wrap">
         <p class="label"><i>01</i>THE VISION</p>
-        <h2>Materials<br /><em>Beyond</em> Gravity</h2>
-        <div class="two">
-          <p class="lead">Growing perfect crystals requires an environment Earth cannot provide.</p>
-          <p>Levion Materials is the advanced materials division of Starflight Dynamics GmbH, dedicated to crystal growth in true microgravity — achievable only in space.</p>
-        </div>
+        <h2 class="statement">Growing perfect crystals requires <em>an environment Earth cannot provide.</em></h2>
+        <p class="vision-text">Levion Materials is the advanced materials division of Starflight Dynamics GmbH, dedicated to crystal growth in true microgravity — achievable only in space.</p>
       </div>
     </section>
 
@@ -318,7 +315,8 @@ const partners = [
   .vision { padding: 190px 0 170px; overflow: hidden; background: #031a26; clip-path: none; margin-top: -2px; }
   .vision::before { content: ''; position: absolute; right: -8vw; top: 0; width: 60vw; height: 100%; background: var(--v) no-repeat right center / contain; opacity: .22; }
   .vision .wrap { position: relative; }
-  .vision h2 { font-size: clamp(52px, 10vw, 150px); }
+  .vision h2.statement { font-size: clamp(36px, 6vw, 88px); line-height: 1.04; max-width: 15ch; margin-bottom: 40px; }
+  .vision-text { max-width: 560px; font-size: clamp(16px, 1.5vw, 19px); color: rgba(233,241,245,.82); }
 
   /* MISSION */
   .mission { padding: 40px 0 90px; background: linear-gradient(180deg, #031a26, #052b3d); }
