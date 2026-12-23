@@ -29,7 +29,7 @@ const partners = [
     <section class="hero" id="top">
       <h1 class="sr-only">Levion Materials: advanced materials made in space</h1>
       <div class="blade" style={`background-image:url(${img('v-gradient.png')})`} aria-hidden="true"></div>
-      <p class="mega" aria-hidden="true"><span>BEYOND</span><span>GRAVITY</span></p>
+      <p class="mega" aria-hidden="true"><span>BEYOND</span><span>GRAVITY &nbsp;→&nbsp; DRAG TO SWITCH OFF</span></p>
       <img class="crystal" src={img('hero-crystal.png')} alt="A silicon crystal floating in microgravity" width="1440" height="917" />
       <div class="hero-copy">
         <p class="tagline">ADVANCED MATERIALS MADE IN SPACE</p>
@@ -78,7 +78,7 @@ const partners = [
       <div class="wrap">
         <p class="label"><i>03</i>EARTH VS. ORBIT</p>
         <h2>Turn gravity <em>off.</em></h2>
-        <p class="hint">Drag the slider. Every dot is a atom-scale building block of a melt.</p>
+        <p class="hint">Start on Earth at 1 g, then drag right to switch gravity off. Every dot is an atom-scale building block of a melt.</p>
       </div>
 
       <div class="lab-grid wrap">
@@ -92,9 +92,9 @@ const partners = [
 
         <div class="panel">
           <label class="slider" for="g">
-            <span>GRAVITY</span>
-            <input id="g" type="range" min="0" max="100" value="100" step="1" />
-            <span class="ends"><b>0 g · ORBIT</b><b>1 g · EARTH</b></span>
+            <span>GRAVITY &nbsp;→&nbsp; DRAG TO SWITCH OFF</span>
+            <input id="g" type="range" min="0" max="100" value="0" step="1" aria-label="Gravity: drag right to switch gravity off" />
+            <span class="ends"><b>1 g · EARTH</b><b>0 g · ORBIT</b></span>
           </label>
 
           <article class="state earth" id="st-earth">
@@ -186,12 +186,12 @@ const partners = [
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cols = 18, rows = 10, N = cols * rows;
     const sx = 38, sy = 38 * 0.866;
-    const ox = (W - (cols - 1) * sx) / 2, oy = (H - (rows - 1) * sy) / 2;
+    const ox = (W - (cols - 1) * sx - sx / 2) / 2, oy = (H - (rows - 1) * sy) / 2 + 36;
     type P = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; r: number };
     const ps: P[] = [];
     for (let i = 0; i < N; i++) {
       const c = i % cols, r = Math.floor(i / cols);
-      const tx = ox + c * sx + (r % 2 ? sx / 2 : 0) - (r % 2 ? sx / 4 : 0), ty = oy + r * sy;
+      const tx = ox + c * sx + (r % 2 ? sx / 2 : 0), ty = oy + r * sy;
       ps.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, tx, ty, r: 3 + Math.random() * 2.5 });
     }
     let g = 1, target = 1, t = 0;
@@ -206,7 +206,7 @@ const partners = [
       earth.style.transform = `translateY(${(1 - g) * -8}px)`;
       orbit.style.transform = `translateY(${g * 8}px)`;
     }
-    slider.addEventListener('input', () => { target = Number(slider.value) / 100; if (reduce) { g = target; frame(); } });
+    slider.addEventListener('input', () => { target = 1 - Number(slider.value) / 100; if (reduce) { g = target; frame(); } });
 
     function frame() {
       t += 0.016;
@@ -260,7 +260,7 @@ const partners = [
       const io = new IntersectionObserver((es) => {
         if (es[0].isIntersecting) {
           io.disconnect();
-          setTimeout(() => { slider.value = '0'; target = 0; }, 1600);
+          setTimeout(() => { slider.value = '100'; target = 0; }, 1600);
         }
       }, { threshold: 0.55 });
       io.observe(cv);
@@ -333,7 +333,7 @@ const partners = [
   .readout span { font-size: 11px; letter-spacing: .3em; color: var(--orange); }
   .panel { position: relative; }
   .slider { display: block; margin-bottom: 36px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .25em; color: #9ee8f2; }
-  .slider input { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; margin: 18px 0 10px; border-radius: 6px; background: linear-gradient(90deg, #00FDFF, var(--orange)); outline-offset: 8px; }
+  .slider input { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; margin: 18px 0 10px; border-radius: 6px; background: linear-gradient(90deg, var(--orange), #00FDFF); outline-offset: 8px; }
   .slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 4px solid #031a26; box-shadow: 0 0 0 2px #fff, 0 6px 18px rgba(0,0,0,.5); cursor: grab; }
   .slider input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid #031a26; box-shadow: 0 0 0 2px #fff; cursor: grab; }
   .ends { display: flex; justify-content: space-between; }
