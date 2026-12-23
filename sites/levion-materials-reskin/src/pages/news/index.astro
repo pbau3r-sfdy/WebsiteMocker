@@ -10,16 +10,19 @@ const posts = (await getCollection('news')).sort((a, c) => c.data.date.valueOf()
 <Layout title="News" description="News from Levion Materials.">
   <Nav active="news" />
   <main class="wrap">
-    <h1 class="sr-only">News</h1>
-    <p class="crumb"><a href={`${b}/news`}>All Posts</a></p>
+    <p class="label"><i>NEWS</i></p>
+    <h1>Latest from <span class="grad">orbit</span></h1>
     <div class="grid">{posts.map(p => <PostCard post={p} />)}</div>
   </main>
   <Footer />
 </Layout>
 
 <style>
-  main { padding-top: 60px; padding-bottom: 80px; max-width: 1100px; }
-  .crumb { font-size: 14px; color: var(--link); margin: 0 0 40px 26px; }
-  .crumb a { text-decoration: none; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 292px)); gap: 32px; padding: 0 26px; }
+  main { padding-top: 40px; padding-bottom: 120px; max-width: 1180px; }
+  .label { display: flex; align-items: center; gap: 14px; letter-spacing: .3em; color: #9ee8f2; margin: 0 0 22px; }
+  .label i { font-style: normal; }
+  .label::after { content: ''; width: 72px; height: 2px; background: linear-gradient(90deg, #00FDFF, var(--orange)); }
+  h1 { font-size: clamp(44px, 8vw, 112px); line-height: .98; letter-spacing: -.03em; margin-bottom: 64px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+  .grid :global(.card) { max-width: none; }
 </style>

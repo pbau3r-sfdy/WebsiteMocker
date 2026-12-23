@@ -29,7 +29,7 @@ const partners = [
     <section class="hero" id="top">
       <h1 class="sr-only">Levion Materials: advanced materials made in space</h1>
       <div class="blade" style={`background-image:url(${img('v-gradient.png')})`} aria-hidden="true"></div>
-      <p class="mega" aria-hidden="true"><span>BEYOND</span><span>GRAVITY &nbsp;→&nbsp; DRAG TO SWITCH OFF</span></p>
+      <p class="mega" aria-hidden="true"><span>BEYOND</span><span>GRAVITY</span></p>
       <img class="crystal" src={img('hero-crystal.png')} alt="A silicon crystal floating in microgravity" width="1440" height="917" />
       <div class="hero-copy">
         <p class="tagline">ADVANCED MATERIALS MADE IN SPACE</p>
@@ -254,17 +254,8 @@ const partners = [
       if (!reduce) requestAnimationFrame(frame);
     }
 
-    // Start at 1 g; when the lab scrolls into view, ease to 0 g once as a demonstration.
+    // Starts at 1 g. The visitor turns gravity off.
     frame();
-    if (!reduce) {
-      const io = new IntersectionObserver((es) => {
-        if (es[0].isIntersecting) {
-          io.disconnect();
-          setTimeout(() => { slider.value = '100'; target = 0; }, 1600);
-        }
-      }, { threshold: 0.55 });
-      io.observe(cv);
-    }
   }
 
   // Hero: crystal drifts against the page scroll.
@@ -376,7 +367,8 @@ const partners = [
   /* PARTNERS */
   .partners { padding: 130px 0 140px; background: #f4f6f8; }
   .partners h2 { color: var(--teal); font-size: clamp(36px, 5vw, 72px); }
-  .partners .label { color: var(--link); }
+  .partners .label { color: #055f84; }
+  .partners .label::after { background: linear-gradient(90deg, var(--teal), var(--orange)); }
   .partners ul { list-style: none; margin: 50px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center; }
   .partners li img { max-width: 100%; height: auto; filter: grayscale(1); opacity: .65; transition: filter .3s, opacity .3s; }
   .partners li a:hover img, .partners li a:focus-visible img { filter: none; opacity: 1; }
