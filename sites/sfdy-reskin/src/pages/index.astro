@@ -1,0 +1,219 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Beam from '../components/Beam.astro';
+import NewsCard from '../components/NewsCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Footer from '../components/Footer.astro';
+import { CAPABILITIES } from '../data/capabilities';
+import { HOME_DESCRIPTION, HOME_INTRO } from '../data/positioning';
+
+const b = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const posts = (await getCollection('news'))
+  .sort((a, z) => z.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 6);
+const caps = CAPABILITIES.filter(c => c.home);
+const words = HOME_INTRO.split(' ');
+---
+
+<Layout description={HOME_DESCRIPTION}>
+  <Nav overlay />
+
+  <!-- HERO: mission control -->
+  <section class="hero">
+    <div class="bg" data-parallax aria-hidden="true" style={`background-image:url('${b}/images/hero-orbital.webp')`}></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="grid-lines" aria-hidden="true"></div>
+    <Beam />
+    <div class="hero-inner">
+      <div class="wrap">
+        <div class="claim mono"><i></i>Technologies for the <span class="green">High Frontier</span></div>
+        <h1><span>We build for</span><span class="green">Europe's defence in space.</span></h1>
+        <p class="enable">We enable European <span class="green">in-space power projection</span>.</p>
+      </div>
+    </div>
+    <div class="telemetry mono" aria-label="Locations and local time">
+      <div><b>Munich</b><time id="t-muc">--:--:--</time></div>
+      <div><b>Vilnius</b><time id="t-vno">--:--:--</time></div>
+      <div><b>UTC</b><time id="t-utc">--:--:--</time></div>
+      <div class="status"><b>Status</b><span><i class="dot"></i>Nominal</span></div>
+    </div>
+  </section>
+
+  <div class="ticker mono" aria-hidden="true">
+    <div class="track">
+      {Array.from({ length: 2 }).map(() => (
+        <div class="run">
+          {['Propulsion', 'Payloads', 'Platforms', 'Mission preparation', 'Munich · Vilnius', 'Technologies for the High Frontier'].map(t => <span>{t}<i>◆</i></span>)}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- INTRO: words light up as you scroll -->
+  <section class="intro" id="intro">
+    <div class="wrap">
+      <p class="sec mono"><i>01</i> / Who we are</p>
+      <p class="reveal" aria-label={HOME_INTRO}>{words.map(w => <span class="w" aria-hidden="true">{w} </span>)}</p>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES: expanding panels -->
+  <section aria-label="Capabilities" class="caps-wrap">
+    <div class="wrap head"><p class="sec mono"><i>02</i> / What we build, and where</p></div>
+    <div class="caps">
+      {caps.map((c, n) => (
+        <a href={`${b}/capabilities#${c.id}`} class="cap" style={`--img:url('${b}/images/capabilities/${c.img}')`}>
+          <span class="num mono">0{n + 1}</span>
+          <span class="body">
+            <span class="mono site">{c.site}</span>
+            <span class="name">{c.short}</span>
+            <span class="line">{c.line}</span>
+            <span class="go mono">Explore →</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- NEWS: scroll rail -->
+  <section class="block">
+    <div class="wrap head">
+      <p class="sec mono"><i>03</i> / Latest news</p>
+      <a href={`${b}/news`} class="all mono">All news →</a>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Latest news, scroll sideways">
+      {posts.map(post => <div class="slide"><NewsCard post={post} /></div>)}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap partners">
+      <p class="sec mono"><i>04</i> / Ecosystem partners</p>
+      <div class="logos">
+        <img src={`${b}/images/partners/bavairia.png`} alt="bavAIRia" class="l-bav" />
+        <img src={`${b}/images/partners/bdli-trim.png`} alt="BDLI" class="l-bdli" />
+        <img src={`${b}/images/partners/newspace.png`} alt="NewSpace Initiative of the BDI" class="l-ns" />
+      </div>
+    </div>
+  </section>
+
+  <Newsletter />
+
+  <Footer />
+</Layout>
+
+<script>
+  // Local clocks
+  const fmt = (tz: string) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const clocks: [string, Intl.DateTimeFormat][] = [['t-muc', fmt('Europe/Berlin')], ['t-vno', fmt('Europe/Vilnius')], ['t-utc', fmt('UTC')]];
+  const tick = () => { const n = new Date(); for (const [id, f] of clocks) { const el = document.getElementById(id); if (el) el.textContent = f.format(n); } };
+  tick(); setInterval(tick, 1000);
+
+  // Intro words light up with scroll
+  const intro = document.querySelector('.reveal') as HTMLElement | null;
+  if (intro && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ws = [...intro.querySelectorAll<HTMLElement>('.w')];
+    intro.classList.add('armed');
+    const upd = () => {
+      const r = intro.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const n = Math.floor(p * ws.length * 1.08);
+      ws.forEach((w, i) => w.classList.toggle('on', i < n));
+    };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+</script>
+
+<style>
+  .green { color: var(--accent); }
+  .mono { font-family: var(--font-mono); }
+  .sec { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--text-soft); margin: 0; }
+  .sec i { font-style: normal; color: var(--accent); }
+  .intro .wrap, .head.wrap, .wrap.partners { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .wrap.partners { margin-inline: auto; }
+
+  /* HERO */
+  .hero { position: relative; overflow: hidden; min-height: clamp(680px, 100vh, 1040px); display: flex; align-items: flex-start; background: #000; }
+  .bg { position: absolute; left: 0; right: 0; top: clamp(90px, 20vh, 240px); height: 110%; background-size: cover; background-position: 60% 0%; background-repeat: no-repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%); will-change: transform; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 62%, #000 100%); }
+  .grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 96px 96px; -webkit-mask-image: radial-gradient(70% 60% at 30% 35%, #000, transparent); mask-image: radial-gradient(70% 60% at 30% 35%, #000, transparent); pointer-events: none; }
+  .hero-inner { position: relative; flex: 1; min-width: 0; padding: calc(76px + clamp(40px, 8vh, 96px)) var(--gutter) 160px; }
+  .claim { display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; }
+  .claim i { width: 44px; height: 2px; background: linear-gradient(90deg, var(--sfdy-blue), var(--sfdy-cyan), var(--sfdy-green)); }
+  h1 { margin-top: 26px; font-size: clamp(44px, 8.6vw, 128px); font-weight: 700; line-height: .94; letter-spacing: -.012em; text-transform: uppercase; }
+  h1 span { display: block; text-wrap: balance; }
+  h1 .green { text-shadow: 0 0 60px rgba(0,251,146,.35); }
+  .enable { margin-top: 34px; max-width: 30em; font-size: clamp(22px, 2.5vw, 34px); font-weight: 300; line-height: 1.4; }
+
+  .telemetry { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-subtle); background: linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.75)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .telemetry > div { padding: 20px var(--gutter); display: flex; flex-direction: column; gap: 6px; }
+  .telemetry > div + div { border-left: 1px solid var(--border-subtle); }
+  .telemetry b { font-weight: 500; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--text-soft); }
+  .telemetry time, .telemetry .status span { font-size: clamp(20px, 2.4vw, 32px); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  .telemetry .status span { display: flex; align-items: center; gap: 12px; color: var(--accent); text-transform: uppercase; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(0,251,146,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(0,251,146,0); } 100% { box-shadow: 0 0 0 0 rgba(0,251,146,0); } }
+
+  /* TICKER */
+  .ticker { overflow: hidden; border-bottom: 1px solid var(--border-subtle); background: #000; }
+  .track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+  .run { display: flex; }
+  .run span { padding: 16px 28px; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--text-soft); white-space: nowrap; }
+  .run i { font-style: normal; color: var(--accent); margin-left: 28px; font-size: 9px; vertical-align: middle; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* INTRO */
+  .intro { padding: clamp(90px, 12vw, 190px) 0 clamp(70px, 9vw, 130px); }
+  .intro .sec { margin-bottom: 36px; }
+  .reveal { margin: 0; max-width: 24em; font-size: clamp(28px, 4.2vw, 62px); line-height: 1.2; font-weight: 300; letter-spacing: -.01em; text-wrap: pretty; }
+  .reveal.armed .w { opacity: .2; transition: opacity .35s linear, color .35s linear; }
+  .reveal.armed .w.on { opacity: 1; }
+
+  /* CAPABILITIES: panels that expand on hover/focus */
+  .caps-wrap { padding: 0 0 clamp(70px, 9vw, 130px); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 24px; }
+  .caps { display: flex; height: clamp(460px, 62vh, 620px); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+  .cap { position: relative; flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 30px 28px; border-right: 1px solid var(--border-subtle); transition: flex .6s var(--ease); color: #fff; isolation: isolate; }
+  .cap:last-child { border-right: 0; }
+  .cap::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--img) center / cover no-repeat; opacity: .35; filter: grayscale(1) contrast(1.1); transform: scale(1.08); transition: opacity .6s, transform .9s var(--ease), filter .6s; }
+  .cap::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,.9) 100%); }
+  .cap:hover, .cap:focus-visible { flex: 2.4; }
+  .cap:hover::before, .cap:focus-visible::before { opacity: .85; filter: none; transform: scale(1); }
+  .num { position: absolute; top: 26px; left: 28px; font-size: 12px; letter-spacing: .24em; color: var(--accent); }
+  .body { display: flex; flex-direction: column; gap: 12px; }
+  .site { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--text-soft); }
+  .name { font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 38px); font-weight: 700; line-height: 1.05; text-transform: uppercase; letter-spacing: .01em; }
+  .line { font-size: 15px; line-height: 1.55; font-weight: 300; color: var(--text-secondary); max-width: 26em; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s var(--ease), opacity .5s; }
+  .go { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+  .cap:hover .line, .cap:focus-visible .line { max-height: 140px; opacity: 1; }
+  .cap:hover .go, .cap:focus-visible .go { opacity: 1; transform: none; }
+
+  /* NEWS RAIL */
+  .block { padding: 0 0 clamp(64px, 8vw, 110px); }
+  .all { color: var(--accent); white-space: nowrap; letter-spacing: .14em; font-size: 12px; text-transform: uppercase; }
+  .rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 22px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; outline-offset: -4px; }
+  .slide { flex: none; width: min(340px, 80vw); scroll-snap-align: start; }
+  .slide :global(.card) { height: 100%; }
+
+  .partners { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px; padding-top: 36px; padding-bottom: 36px; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+  .logos { flex: 1 1 480px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 48px; }
+  .logos img { width: auto; filter: brightness(0) invert(1); opacity: .85; }
+  .l-bav { height: 44px; } .l-bdli { height: 30px; } .l-ns { height: 52px; }
+
+  @media (max-width: 900px) {
+    .telemetry { grid-template-columns: repeat(2, 1fr); }
+    .telemetry > div:nth-child(3) { border-left: 0; }
+    .telemetry > div:nth-child(n+3) { border-top: 1px solid var(--border-subtle); }
+    .hero-inner { padding-bottom: 260px; }
+    .caps { flex-direction: column; height: auto; }
+    .cap { min-height: 200px; flex: none; }
+    .cap:hover, .cap:focus-visible { flex: none; }
+    .line, .go { max-height: none; opacity: 1; transform: none; }
+    .cap { border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+  }
+  @media (prefers-reduced-motion: reduce) { .track, .dot { animation: none; } .cap, .cap::before, .line, .go { transition: none; } }
+  @media (max-width: 640px) { .logos { justify-content: flex-start; } }
+</style>
