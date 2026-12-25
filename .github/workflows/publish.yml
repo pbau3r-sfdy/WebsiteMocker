@@ -120,6 +120,16 @@ jobs:
           DROPS_DIR: ${{ steps.wiring.outputs.drops_enabled == 'true' && format('{0}/_drops', github.workspace) || '' }}
           DROPS_REQUIRE: ${{ steps.wiring.outputs.drops_enabled == 'true' && '1' || '' }}
 
+      - name: Asset check (broken local image, font or CSS references fail the publish)
+        run: node _scripts/check-dist-assets.mjs "dist/$SLUG"
+        env:
+          SLUG: ${{ inputs.slug }}
+
+      - name: Image weight budget (warning only)
+        run: node _scripts/optimize-images.mjs "$SLUG" --check || echo "::warning::images over the 150 KB budget in $SLUG: run node _scripts/optimize-images.mjs $SLUG --write"
+        env:
+          SLUG: ${{ inputs.slug }}
+
       - name: Inject CNAME
         # WR-01: use env vars, not raw expression interpolation in shell strings
         run: echo "$DOMAIN" > "dist/$SLUG/CNAME"

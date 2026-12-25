@@ -7,7 +7,7 @@ excerpt: "Over the past months, demand across both of our core business areas ha
 thumb: "news/launch-thumb.png"
 ---
 
-<img src="%BASE%/images/news/launch-post.png" alt="Levion logo on a stage" width="740" height="740">
+<img src="%BASE%/images/news/launch-post.webp" alt="Levion logo on a stage" width="740" height="740">
 
 Over the past months, demand across both of our core business areas has accelerated significantly. Our work in Advanced Materials and our colleagues' efforts in Propulsion/Space Defence are each seeing strong pull from their respective markets, with distinct customer needs, partner ecosystems, and success factors.  
 That momentum has confirmed that now the time is right to give our materials technology a dedicated presence and a brand voice built specifically for the industries we serve. This focus allows us to meet market demand with maximum clarity and deliver the unique benefits of orbital manufacturing with precision.

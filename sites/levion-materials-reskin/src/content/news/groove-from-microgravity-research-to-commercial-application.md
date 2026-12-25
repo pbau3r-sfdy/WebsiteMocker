@@ -3,7 +3,7 @@ title: "GROOVE: From Microgravity Research to Commercial Application"
 date: 2026-04-24
 readTime: "2 min read"
 excerpt: "We are pleased to introduce “GROOVE” – our current project within the ESA BSGN Business in Space Growth Network Advanced Materials and In-orbit Manufacturing Industry Accelerator. With GROOVE (short for “Growth Parameter Observation & Validation Experiment”), we take a first, focused step toward a new approach to advanced materials production: transferring key manufacturing processes from Earth into space. From Concept to Application For decades, crystal growth under microgr"
-thumb: "news/groove-thumb.png"
+thumb: "news/groove-thumb.webp"
 likes: 1
 ---
   

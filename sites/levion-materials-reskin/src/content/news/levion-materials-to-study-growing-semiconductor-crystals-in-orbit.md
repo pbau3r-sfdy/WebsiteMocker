@@ -3,10 +3,10 @@ title: "Levion Materials to Study Growing Semiconductor Crystals in Orbit"
 date: 2026-10-29
 readTime: "2 min read"
 excerpt: "Feasibility study under an ESA contract examines whether space-grown crystals can ease a bottleneck in telluride materials for radiation detection and infrared sensing."
-thumb: "news/hqsemis-thumb.png"
+thumb: "news/hqsemis-thumb.webp"
 ---
 
-<img src="%BASE%/images/news/hqsemis-post.png" alt="Levion x European Space Agency" width="740" height="523">
+<img src="%BASE%/images/news/hqsemis-post.webp" alt="Levion x European Space Agency" width="740" height="523">
 
 **Feasibility study under an ESA contract examines whether space-grown crystals can ease a bottleneck in telluride materials for radiation detection and infrared sensing**
 

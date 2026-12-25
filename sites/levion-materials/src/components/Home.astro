@@ -35,7 +35,7 @@ const partners = [
         <p class="tagline">ADVANCED MATERIALS MADE IN SPACE</p>
         <p class="headline" aria-hidden="true">Materials <span class="grad">beyond gravity</span></p>
       </div>
-      <img class="crystal" src={img('hero-crystal.png')} alt="A silicon crystal floating in microgravity" width="1440" height="917" />
+      <img class="crystal" src={img('hero-crystal.webp')} srcset={`${img('hero-crystal-800.webp')} 800w, ${img('hero-crystal.webp')} 1440w`} sizes="min(130vw, 1700px)" alt="A silicon crystal floating in microgravity" width="1440" height="917" fetchpriority="high" decoding="async" />
       <a class="cta" href="#lab">See the melt in free fall <span aria-hidden="true">↓</span></a>
     </section>
     ) : (
@@ -44,7 +44,7 @@ const partners = [
       <h1 class="sr-only">Levion Materials: advanced materials made in space</h1>
       <div class="blade" style={`background-image:url(${img('v-gradient.png')})`} aria-hidden="true"></div>
       <p class="mega" aria-hidden="true"><span>BEYOND</span><span>GRAVITY</span></p>
-      <img class="crystal" src={img('hero-crystal.png')} alt="A silicon crystal floating in microgravity" width="1440" height="917" />
+      <img class="crystal" src={img('hero-crystal.webp')} srcset={`${img('hero-crystal-800.webp')} 800w, ${img('hero-crystal.webp')} 1440w`} sizes="min(130vw, 1700px)" alt="A silicon crystal floating in microgravity" width="1440" height="917" fetchpriority="high" decoding="async" />
       <div class="hero-copy">
         <p class="tagline">ADVANCED MATERIALS MADE IN SPACE</p>
         <a class="cta" href="#lab">See the melt in free fall <span aria-hidden="true">↓</span></a>
@@ -78,7 +78,7 @@ const partners = [
             <small>0{i + 1}</small>
             {u.mask
               ? <span class="ico" style={`-webkit-mask-image:url(${u.mask});mask-image:url(${u.mask})`} aria-hidden="true"></span>
-              : <img src={u.png} alt="" width="82" height="79" />}
+              : <img src={u.png} alt="" width="82" height="79" loading="lazy" decoding="async" />}
             <span>{u.title}</span>
           </li>
         ))}
@@ -145,7 +145,7 @@ const partners = [
     <section class="traction" id="traction">
       <p class="ghost" aria-hidden="true">GROOVE</p>
       <div class="wrap">
-        <img src={img('groove-patch.jpg')} alt="GROOVE mission patch" width="354" height="496" class="patch" />
+        <img src={img('groove-patch.jpg')} alt="GROOVE mission patch" width="354" height="496" class="patch" loading="lazy" decoding="async" />
         <div class="text">
           <p class="label"><i>04</i>TRACTION</p>
           <h2>GROOVE</h2>
@@ -157,7 +157,7 @@ const partners = [
     </section>
 
     <!-- SPACE -->
-    <section class="space" id="space" style={`background-image:url(${img('earth-band.jpg')})`}>
+    <section class="space" id="space" style={`background-image:url(${img('earth-band.webp')})`}>
       <div class="wrap">
         <p class="label"><i>05</i>TRUE MICROGRAVITY ONLY EXISTS IN SPACE</p>
         <h2>Why Space is essential</h2>
@@ -179,7 +179,7 @@ const partners = [
         <h2>Partners &amp; Supporters</h2>
         <ul>
           {partners.map(p => (
-            <li><a href={p.href} target="_blank" rel="noopener" aria-label={p.name}><img src={p.logo} alt={p.name} style={`width:${p.w}px`} /></a></li>
+            <li><a href={p.href} target="_blank" rel="noopener" aria-label={p.name}><img src={p.logo} alt={p.name} style={`width:${p.w}px`} loading="lazy" decoding="async" /></a></li>
           ))}
         </ul>
       </div>
