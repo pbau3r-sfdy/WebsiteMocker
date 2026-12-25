@@ -3,7 +3,7 @@ title: "New at SFDY: Jonas Radtke, VP Operations"
 date: 2026-06-18
 kicker: "Team"
 summary: "Jonas Radtke officially welcomed as VP Operations. His experience, sharp mind and operational expertise help us raise the bar across many areas of our next phase of growth."
-image: "/images/news/jonas-radtke.jpg"
+image: "/images/news/jonas-radtke.webp"
 ---
 
 Munich, 18 June 2026 – We are excited to officially welcome Jonas Radtke as VP Operations at SFDY!

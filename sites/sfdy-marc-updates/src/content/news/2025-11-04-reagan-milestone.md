@@ -4,7 +4,7 @@ short: "First ReaGAn Milestone Cleared"
 date: 2025-11-04
 kicker: "Programme"
 summary: "Our engineering teams have successfully passed the first technical milestone of the ReaGAn programme, validating key design choices and test results."
-image: "/images/news/reagan-milestone.jpg"
+image: "/images/news/reagan-milestone.webp"
 ---
 
 Last week, the engineering teams at STARFLIGHT DYNAMICS successfully passed the first technical milestone of the ReaGAn program.
