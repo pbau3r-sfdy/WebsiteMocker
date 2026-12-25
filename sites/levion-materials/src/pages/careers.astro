@@ -191,19 +191,21 @@ const openApplication = `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent('O
   .green { color: var(--accent); }
 
   /* The original hero photo (gripper holding the crystal), mirrored so the subject sits clear of the text column. */
-  .band { position: relative; overflow: hidden; background: #eceef1; isolation: isolate; }
-  .band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--band) center / cover no-repeat; transform: scaleX(-1); }
+  .band { position: relative; overflow: hidden; background: #031a26; isolation: isolate; }
+  .band::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #031a26 8%, rgba(3,26,38,.55) 60%, rgba(3,26,38,.85) 100%); }
+  .band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--band) center / cover no-repeat; transform: scaleX(-1); filter: brightness(.45) saturate(.8); }
   .lede.strong { color: var(--ink); font-weight: 400; margin-top: 16px; }
   .hero { padding-top: 88px; padding-bottom: 64px; }
   .title { border-left: 3px solid var(--orange); padding-left: 32px; }
   h1 {
     margin-top: 20px;
     font-family: var(--font-display);
-    color: var(--orange);
-    font-size: clamp(36px, 5.4vw, 64px);
-    font-weight: 700;
+    background: linear-gradient(90deg, #fff 20%, #00FDFF 60%, var(--orange));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-size: clamp(44px, 7vw, 96px);
+    font-weight: 800;
     line-height: 1.05;
-    max-width: 16ch;
+    max-width: 12ch;
     text-wrap: balance;
   }
   .lede { margin-top: 28px; max-width: 620px; font-size: 18px; line-height: 1.65; font-weight: 300; color: var(--ink); }
