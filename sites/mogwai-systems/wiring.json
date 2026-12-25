@@ -6,21 +6,29 @@
   "contact": "hive@mogwai-systems.com",
   "stage": 6,
   "prod_repo": "pbau3r-sfdy/mogwai-systems",
-  "last_deploy": "2026-11-06",
+  "last_deploy": "2026-12-25",
   "analytics": {
     "service": "plausible",
     "status": "configured",
     "scriptId": "pa-zJcAxaD-WD_LDReupfwft",
     "host": "https://stats.starflight-dynamics.com",
     "domain": "mogwai-systems.com",
-    "events": { "outboundLinks": true, "fileDownloads": true, "formSubmissions": true },
+    "events": {
+      "outboundLinks": true,
+      "fileDownloads": true,
+      "formSubmissions": true
+    },
     "sanitise": true,
     "props": false
   },
   "capture": null,
   "brand": {
-    "hashtags": ["MOGWAI"],
-    "vocabulary": ["autonomous systems"],
+    "hashtags": [
+      "MOGWAI"
+    ],
+    "vocabulary": [
+      "autonomous systems"
+    ],
     "avoid": [],
     "voice": "Minimal, operational, no hype"
   },
