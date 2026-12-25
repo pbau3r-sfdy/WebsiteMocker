@@ -126,7 +126,8 @@ jobs:
           SLUG: ${{ inputs.slug }}
 
       - name: Image weight budget (warning only)
-        run: node _scripts/optimize-images.mjs "$SLUG" --check || echo "::warning::images over the 150 KB budget in $SLUG: run node _scripts/optimize-images.mjs $SLUG --write"
+        run: |
+          node _scripts/optimize-images.mjs "$SLUG" --check || echo "::warning::images over the 150 KB budget in $SLUG, run optimize-images.mjs with --write"
         env:
           SLUG: ${{ inputs.slug }}
 
