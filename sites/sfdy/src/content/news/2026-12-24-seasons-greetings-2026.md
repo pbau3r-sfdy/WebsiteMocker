@@ -3,7 +3,7 @@ title: "Countdown complete: season's greetings from Starflight Dynamics"
 date: 2026-12-24
 kicker: "Season's greetings"
 summary: "A transformational 2026 ends with propulsion in full swing, a demonstrator mission in planning and a growing team."
-image: "/images/news/seasons-greetings-2026.png"
+image: "/images/news/seasons-greetings-2026.webp"
 ---
 
 The Christmas tree has cleared the tower, which seems a good moment for the rest of us to pause and look back on a transformational 2026.
