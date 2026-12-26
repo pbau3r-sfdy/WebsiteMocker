@@ -105,6 +105,16 @@ Optional per site: confidential-but-not-secret pages at an unguessable `/d/<id>/
 - One token, `WM_PUBLISH_PAT`, writes the site and reads the confidential drafts.
 - Never create a NEW gh-pages backup branch once drops exist (it would keep withdrawn drops visible). The existing pre-drops backup `gh-pages-old-2026-08` stays; do not delete it.
 
+## Performance rules (every site)
+
+Measured on Levion (Dec 2026): a 1.9 MB hero PNG took mobile LCP to 6.9 s (score 76); after WebP conversion, a `fetchpriority` hero and lazy loading it is 2.6 s (score 97) with 456 KB instead of 2.5 MB.
+
+- **Budget:** no PNG/JPEG photo over 150 KB, width at most 1600 px. Convert with `node _scripts/optimize-images.mjs <slug> --write` (WebP, rewrites references, deletes the originals). Keep OG/share images as JPEG (`og-image.jpg`, 1200x630) and list files that must stay as they are under `"perf": { "keep": ["images/og-image.jpg"] }` in `wiring.json`.
+- **Paths built in code** (`team-${i}.png`) are not rewritten by the converter: run `node _scripts/check-dist-assets.mjs sites/<slug>/dist` after a build. `publish.yml` runs it and fails on a broken reference; it also prints a budget warning.
+- **Hero image:** `fetchpriority="high"`, `decoding="async"`, explicit `width`/`height`, a `srcset` with an 800 px WebP for phones. Everything below the fold: `loading="lazy" decoding="async"`.
+- **Fonts:** WOFF2, `font-display: swap`.
+- `/wm-preflight` has a Performance section with these checks; run Lighthouse on a local `dist` preview before a publish.
+
 ## Production deployment model
 
 ```

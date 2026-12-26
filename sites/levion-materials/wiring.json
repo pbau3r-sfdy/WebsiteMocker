@@ -6,7 +6,7 @@
   "contact": "lab@levion-materials.com",
   "stage": 6,
   "sandbox_url": "pbau3r-sfdy.github.io/WebsiteMocker/levion-materials",
-  "last_deploy": "2026-12-05",
+  "last_deploy": "2026-12-25",
   "newsletter": {
     "service": "listmonk",
     "endpoint": "https://newsletter.starflight-dynamics.com/subscribe",
@@ -58,5 +58,10 @@
     "template": "sfdy",
     "path": "/<slug> (original permalink kept)"
   },
-  "prod_repo": "pbau3r-sfdy/levion-materials"
+  "prod_repo": "pbau3r-sfdy/levion-materials",
+  "perf": {
+    "keep": [
+      "images/og-image.jpg"
+    ]
+  }
 }

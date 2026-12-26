@@ -36,6 +36,13 @@ For the specified site (`sites/<slug>/`), check each item and report PASS / FAIL
 - [ ] WARN on expired drops still in the source, soon-expiring drops (7 days), secret-looking drop content, and a local drops clone with uncommitted or unpushed changes
 - [ ] List the drops about to be published (8-char id prefixes only, never paste full ids)
 
+### Performance
+- [ ] `node _scripts/optimize-images.mjs <slug> --check` exits 0: no PNG/JPEG over 150 KB (fix with `--write`, it converts to WebP, caps width at 1600 px and rewrites references). WARN only for stage < 5, FAIL for stage >= 5
+- [ ] `node _scripts/check-dist-assets.mjs sites/<slug>/dist` exits 0 after a production build (`SITE_BASE=/`): no reference to a file that is not in the build (catches paths assembled in code, e.g. `team-${i}.png`)
+- [ ] The first (hero) image has `fetchpriority="high"` and explicit `width`/`height`; all images below the fold have `loading="lazy" decoding="async"`
+- [ ] Fonts are WOFF2 with `font-display: swap`; the hero image or font is preloaded if it is the LCP element
+- [ ] Optional lab check: `npx lighthouse <url> --only-categories=performance --form-factor=mobile` scores >= 90 and LCP <= 2.5 s on a local `dist` preview
+
 ### Keywords
 - [ ] `keywords.json` has at least 3 primary keywords
 - [ ] Hashtag arrays are non-empty

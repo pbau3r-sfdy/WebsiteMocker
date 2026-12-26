@@ -3,7 +3,7 @@ title: "SFDY featured in the 2025 \"Tough Tech by the Tough Ten\" Report"
 date: 2025-12-01
 kicker: "Ecosystem"
 summary: "Starflight Dynamics has been included in the inaugural cross-border report mapping defence, dual-use, cyber, and space innovation across the EU's Eastern Flank, curated by six leading investors."
-image: "/images/news/tough-tech.png"
+image: "/images/news/tough-tech.webp"
 ---
 
 We are proud to be included in the inaugural ["Tough Tech by the Tough Ten" Report](https://www.investingfordefense.com/) – the first cross-border mapping of defence, dual-use, cyber, and space innovation across the EU's Eastern Flank.

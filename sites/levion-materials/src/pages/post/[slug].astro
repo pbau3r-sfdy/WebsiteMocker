@@ -63,23 +63,26 @@ const share = [
 <style>
   main { max-width: 1000px; padding-top: 60px; padding-bottom: 70px; }
   .crumb { font-size: 12px; margin: 0 0 32px; }
-  .crumb a { text-decoration: none; }
-  .post { border: 1px solid #d6d6d6; padding: 56px 0 28px; }
+  .crumb a { text-decoration: none; color: #9ee8f2; letter-spacing: .14em; text-transform: uppercase; font-family: var(--font-mono); }
+  .crumb a::before { content: '← '; }
+  .post { border: 1px solid var(--border-subtle); border-radius: 20px; background: rgba(255,255,255,.04); padding: 64px 0 28px; }
   .inner { max-width: 640px; margin: 0 auto; padding: 0 24px; }
   .meta { display: flex; align-items: center; gap: 10px; font-size: 12px; margin-bottom: 18px; }
   .meta img { border-radius: 50%; }
-  h1 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.25; margin-bottom: 18px; }
+  h1 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; margin-bottom: 22px; }
   .updated { font-size: 11px; margin-bottom: 36px; }
-  .inner :global(.prose p), .inner :global(.prose li) { font-size: 14px; line-height: 1.75; max-width: none; }
+  .inner :global(.prose p), .inner :global(.prose li) { font-size: 16px; line-height: 1.8; max-width: none; color: var(--text-secondary); }
+  .inner :global(.prose a) { color: var(--cyan); }
   .inner :global(.prose p) { margin-bottom: 1.1em; }
-  .inner :global(.prose img) { width: 100%; height: auto; margin: 8px 0 32px; }
+  .inner :global(.prose img) { width: 100%; height: auto; margin: 8px 0 32px; border-radius: 12px; }
   .inner :global(.prose h3) { font-size: 16px; margin: 28px 0 8px; }
-  .share { border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; margin-top: 44px; padding: 14px 0; }
+  .share { border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); margin-top: 44px; padding: 14px 0; }
   .share ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
-  .share a { color: #000; }
+  .share a { color: var(--text-secondary); transition: color .2s; }
+  .share a:hover { color: var(--orange); }
   .recent { margin-top: 36px; }
   .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
-  .head h2 { font-size: 14px; font-family: var(--font-body); font-weight: 400; }
-  .head a { font-size: 11px; text-decoration: none; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 210px)); gap: 24px; }
+  .head h2 { font-size: 22px; }
+  .head a { font-size: 11px; text-decoration: none; color: var(--cyan); letter-spacing: .14em; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
 </style>

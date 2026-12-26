@@ -4,7 +4,7 @@ short: "Startup Lithuania Accelerator"
 date: 2025-09-29
 kicker: "Ecosystem"
 summary: "Starflight Dynamics has been selected for the 5th Batch of the Startup Lithuania Accelerator and has established a new Lithuanian entity to advance our advanced materials work."
-image: "/images/news/startup-lithuania.png"
+image: "/images/news/startup-lithuania.webp"
 ---
 
 We've been selected for the 5th Batch of "The Startup Lithuania Accelerator" powered by Plug and Play Tech Center - which is another huge success and important milestone for us!

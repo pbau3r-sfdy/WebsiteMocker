@@ -4,7 +4,7 @@ short: "Pre-Seed Round Closed"
 date: 2025-07-23
 kicker: "Funding"
 summary: "We have closed a seven-figure pre-seed funding round, led by Lithuanian state VC fund Coinvest Capital — their first investment in a German company."
-image: "/images/news/preseed.png"
+image: "/images/news/preseed.webp"
 ---
 
 JUST IN CASE YOU MISSED IT: **We have closed a seven-figure pre-seed funding round.**

@@ -4,7 +4,7 @@ short: "BAAINBw Contract Awarded"
 date: 2025-07-29
 kicker: "Contract"
 summary: "We are proud to announce that Starflight Dynamics has been awarded a research contract by BAAINBw to develop a new generation of reactive, green orbital propulsion technologies — the ReaGAn programme."
-image: "/images/news/baainbw.jpg"
+image: "/images/news/baainbw.webp"
 ---
 
 We are proud to announce that Starflight Dynamics has been awarded a research contract by the German Federal Office of Bundeswehr Equipment, Information Technology and In-Service Support (BAAINBw) through the Military Technical Center 61 in Manching to develop a new generation of reactive, green orbital propulsion technologies.
